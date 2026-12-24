@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-24T23:15:49.321480+00:00",
+  "track": "bench",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "bench-51629587757",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 8,
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "SKIP": 0,
+    "WARN": 0
+  },
+  "total_duration_sec": 202.02,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "09_tpcc_oltp",
+      "layer": "Layer 4: OLTP Workloads",
+      "status": "PASS",
+      "duration_sec": 32.218,
+      "summary": "TPC-C invariants 100% intact | 23.4 TPS (668 tpmC) | p95=871.857ms | 732 tx",
+      "metrics": {
+        "warehouses": 2,
+        "clients": 8,
+        "load_sec": 0.74,
+        "total_tx": 732,
+        "tps": 23.4,
+        "tpmC": 667.6,
+        "p95_ms": 871.857,
+        "p99_ms": 2133.891,
+        "retries": 0,
+        "consistency_errors": 0
+      },
+      "finished_at": "2026-12-24T23:12:43.736956+00:00"
+    },
+    {
+      "suite_id": "10_pgbench_postgresbench",
+      "layer": "Layer 4: OLTP Workloads",
+      "status": "PASS",
+      "duration_sec": 32.638,
+      "summary": "RW=41.5 TPS (96.114ms), RO-prepared=445.7 TPS (8.974ms), balance_invariant=t, PostgresBench=installed_ready",
+      "metrics": {
+        "scale": 10,
+        "rw_tps": 41.5,
+        "rw_avg_ms": 96.114,
+        "ro_prepared_tps": 445.7,
+        "ro_avg_ms": 8.974,
+        "balance_invariant": true,
+        "postgresbench_status": "installed_ready"
+      },
+      "finished_at": "2026-12-24T23:13:17.845693+00:00"
+    },
+    {
+      "suite_id": "11_ycsb_sysbench",
+      "layer": "Layer 4: OLTP Workloads",
+      "status": "PASS",
+      "duration_sec": 79.641,
+      "summary": "YCSB A=139.6 C=116.2 F=99.3 ops/s | Sysbench pt=49.7 ops/s",
+      "metrics": {
+        "rows": 20000,
+        "ycsb_A_ops_s": 139.6,
+        "ycsb_C_ops_s": 116.2,
+        "ycsb_F_ops_s": 99.3,
+        "sysbench_point_select_s": 49.7,
+        "sysbench_index_upd_s": 31.7
+      },
+      "finished_at": "2026-12-24T23:14:40.705508+00:00"
+    },
+    {
+      "suite_id": "12_tpch_analytics",
+      "layer": "Layer 5: OLAP & HTAP",
+      "status": "PASS",
+      "duration_sec": 2.957,
+      "summary": "All 22/22 TPC-H queries passed (484.2ms total, 22/22 non-empty) with exact naati==heap parity",
+      "metrics": {
+        "scale": 0.05,
+        "lineitem_rows": 10466,
+        "queries_run": 22,
+        "queries_passed": 22,
+        "non_empty_queries": 22,
+        "total_query_ms": 484.2,
+        "differential_checked": true
+      },
+      "finished_at": "2026-12-24T23:14:45.664651+00:00"
+    },
+    {
+      "suite_id": "13_tpcds_analytics",
+      "layer": "Layer 5: OLAP & HTAP",
+      "status": "PASS",
+      "duration_sec": 2.235,
+      "summary": "All 10/10 TPC-DS star-schema queries passed (112.7ms) with exact naati==heap parity",
+      "metrics": {
+        "fact_rows": 12600,
+        "queries_run": 10,
+        "queries_passed": 10,
+        "total_query_ms": 112.7,
+        "differential_checked": true
+      },
+      "finished_at": "2026-12-24T23:14:51.607987+00:00"
+    },
+    {
+      "suite_id": "14_job_imdb",
+      "layer": "Layer 5: OLAP & HTAP",
+      "status": "PASS",
+      "duration_sec": 3.488,
+      "summary": "All 40/40 JOB multi-way join queries passed (322.9ms, upstream=True) with exact naati==heap parity",
+      "metrics": {
+        "upstream_job_queries": true,
+        "queries_run": 40,
+        "queries_passed": 40,
+        "total_query_ms": 322.9,
+        "differential_checked": true
+      },
+      "finished_at": "2026-12-24T23:14:56.634943+00:00"
+    },
+    {
+      "suite_id": "15_clickbench",
+      "layer": "Layer 5: OLAP & HTAP",
+      "status": "PASS",
+      "duration_sec": 8.226,
+      "summary": "All 43/43 official ClickBench queries passed (463.9ms, 12.78x smaller than heap) with naati==heap parity",
+      "metrics": {
+        "rows": 20000,
+        "columns": 105,
+        "load_sec": 1.49,
+        "queries_run": 43,
+        "queries_passed": 43,
+        "total_query_ms": 463.9,
+        "target_disk_bytes": 686968,
+        "ref_disk_bytes": 8781824,
+        "compression_ratio_vs_ref": 12.78,
+        "differential_checked": true
+      },
+      "finished_at": "2026-12-24T23:15:06.614091+00:00"
+    },
+    {
+      "suite_id": "16_htap_tpcch",
+      "layer": "Layer 5: OLAP & HTAP",
+      "status": "PASS",
+      "duration_sec": 40.613,
+      "summary": "0 torn snapshots under live HTAP | OLTP=46.9 TPS (p95=110.387ms) + OLAP=26.9 QPS (p95=103.072ms) + 6 live maint cycles",
+      "metrics": {
+        "oltp_tx": 988,
+        "oltp_tps": 46.9,
+        "oltp_p95_ms": 110.387,
+        "olap_queries": 566,
+        "olap_qps": 26.9,
+        "olap_p95_ms": 103.072,
+        "live_maintenance_cycles": 6,
+        "failures": 0
+      },
+      "finished_at": "2026-12-24T23:15:48.891284+00:00"
+    }
+  ]
+}

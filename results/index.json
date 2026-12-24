@@ -55,6 +55,18 @@
         "SKIP": 0,
         "WARN": 0
       }
+    },
+    "bench": {
+      "latest_run_id": "51629587757-bench",
+      "overall_status": "PASS",
+      "generated_at": "2026-12-24T23:15:49.321480+00:00",
+      "engine_commit": "081c203",
+      "counts": {
+        "PASS": 8,
+        "FAIL": 0,
+        "SKIP": 0,
+        "WARN": 0
+      }
     }
   }
 }
