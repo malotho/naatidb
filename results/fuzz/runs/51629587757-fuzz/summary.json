@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-24T23:17:03.534063+00:00",
+  "track": "fuzz",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "fuzz-51629587757",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 1,
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "SKIP": 0,
+    "WARN": 0
+  },
+  "total_duration_sec": 36.57,
+  "overall_status": "FAIL",
+  "suites": [
+    {
+      "suite_id": "03_sqlancer_fuzz",
+      "layer": "Unknown",
+      "status": "FAIL",
+      "duration_sec": 36.57,
+      "summary": "Exited 1: psycopg.errors.SyntaxError: syntax error at or near \\\"$1\\\" LINE 1: ALTER ROLE \\\"sqlancer\\\" LOGIN SUPERUSER PASSWORD $1                                                        ^ ",
+      "metrics": {},
+      "finished_at": "2026-12-24T23:17:03.483093+00:00"
+    }
+  ]
+}
