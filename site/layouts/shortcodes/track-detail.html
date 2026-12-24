@@ -1,0 +1,159 @@
+{{- $data := site.Data.verification -}}
+{{- $tid := .Get "id" -}}
+{{- $t := index $data.by_id $tid -}}
+{{- if not $t -}}
+<p class="nv-note">Track data unavailable.</p>
+{{- else -}}
+<a class="nv-back" href="{{ "docs/verification/" | relURL }}">← All 6 verification tracks</a>
+
+<div class="nv-banner nv-card-{{ $t.status }}">
+  <div class="nv-banner-head">
+    <div>
+      <span class="nv-track-tag">{{ $t.short }}</span>
+      <strong style="margin-left: 0.45rem; font-size: 1.08rem;">{{ $t.title }}</strong>
+    </div>
+    <span class="nv-pill nv-pill-{{ $t.status }}">{{ $t.status }}</span>
+  </div>
+  <p class="nv-banner-desc">{{ $t.description }}</p>
+  <div class="nv-meta-grid">
+    <span><strong>Suites:</strong> <code>{{ $t.suites_label }}</code></span>
+    <span><strong>Cadence:</strong> {{ $t.cadence }}</span>
+    <span><strong>Lock:</strong> {{ $t.lock }}</span>
+    {{- if $t.has_results -}}
+    <span><strong>Commit:</strong> <code>{{ $t.engine_commit }}</code></span>
+    <span><strong>Engine:</strong> <code>{{ $t.table_am }}</code> vs <code>{{ $t.reference_am }}</code></span>
+    <span><strong>Duration:</strong> {{ $t.total_duration_sec }}s</span>
+    <span><strong>Updated:</strong> {{ $t.generated_at }}</span>
+    {{- end -}}
+  </div>
+</div>
+
+{{- if not $t.has_results -}}
+<p class="nv-note">No published run yet for <strong>{{ $t.short }}</strong>. Results will appear here automatically after the next scheduled verification run.</p>
+{{- else -}}
+<div class="nv-kpi-strip">
+  <div class="nv-kpi"><div class="nv-kpi-label">Passed</div><div class="nv-kpi-value" style="color: var(--nv-pass-fg);">{{ $t.counts.PASS }}</div></div>
+  <div class="nv-kpi"><div class="nv-kpi-label">Failed</div><div class="nv-kpi-value" style="color: var(--nv-fail-fg);">{{ $t.counts.FAIL }}</div></div>
+  <div class="nv-kpi"><div class="nv-kpi-label">Skipped</div><div class="nv-kpi-value">{{ $t.counts.SKIP }}</div></div>
+  <div class="nv-kpi"><div class="nv-kpi-label">Total Time</div><div class="nv-kpi-value">{{ $t.total_duration_sec }}s</div></div>
+</div>
+
+<h2 class="nv-section-title">Latest Suite Results</h2>
+<div class="nv-matrix-wrap">
+  <table class="nv-matrix">
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th>Status</th>
+        <th style="text-align: right;">Time</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $t.suites -}}
+      <tr>
+        <td><code>{{ .suite_id }}</code></td>
+        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
+        <td style="text-align: right; white-space: nowrap;">{{ .duration_sec }}s</td>
+        <td>{{ .summary }}</td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+</div>
+
+{{- $sLabels := slice -}}
+{{- $sVals := slice -}}
+{{- $sSts := slice -}}
+{{- range $t.suites -}}
+  {{- $sLabels = $sLabels | append .suite_id -}}
+  {{- $sVals = $sVals | append .duration_sec -}}
+  {{- $sSts = $sSts | append .status -}}
+{{- end -}}
+{{- $suiteCfg := dict "kind" "suite_bars" "labels" $sLabels "values" $sVals "statuses" $sSts -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">Suite Execution Time (interactive)</div>
+  <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-suites"></div>
+  <script type="application/json" id="nv-chart-{{ $tid }}-suites">{{ $suiteCfg | jsonify | safeJS }}</script>
+</div>
+
+{{- with $t.clickbench -}}
+{{- $cbCfg := dict "kind" "clickbench_bar" "target_am" $t.table_am "reference_am" $t.reference_am "target_mb" .target_mb "ref_mb" .ref_mb -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">ClickBench Storage Footprint ({{ .ratio }}x smaller vs {{ $t.reference_am }} · {{ .rows }} rows · {{ .queries_passed }}/{{ .queries_run }} queries)</div>
+  <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-cb"></div>
+  <script type="application/json" id="nv-chart-{{ $tid }}-cb">{{ $cbCfg | jsonify | safeJS }}</script>
+</div>
+{{- end -}}
+
+{{- if gt (len $t.oltp_bars) 0 -}}
+{{- $oLabels := slice -}}
+{{- $oVals := slice -}}
+{{- $oUnits := slice -}}
+{{- range $t.oltp_bars -}}
+  {{- $oLabels = $oLabels | append .label -}}
+  {{- $oVals = $oVals | append .value -}}
+  {{- $oUnits = $oUnits | append .unit -}}
+{{- end -}}
+{{- $oltpCfg := dict "kind" "oltp_bars" "labels" $oLabels "values" $oVals "units" $oUnits -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">OLTP Throughput</div>
+  <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-oltp"></div>
+  <script type="application/json" id="nv-chart-{{ $tid }}-oltp">{{ $oltpCfg | jsonify | safeJS }}</script>
+</div>
+{{- end -}}
+
+{{- with $t.soak_curve -}}
+{{- $skCfg := dict "kind" "soak_curve" "elapsed_sec" .elapsed_sec "rss_mb" .rss_mb "disk_mb" .disk_mb "ops" .ops -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">Soak Endurance Telemetry (Memory, Storage &amp; Cumulative Ops)</div>
+  <div class="nv-echarts nv-echarts-tall" data-naati-chart="nv-chart-{{ $tid }}-soak"></div>
+  <script type="application/json" id="nv-chart-{{ $tid }}-soak">{{ $skCfg | jsonify | safeJS }}</script>
+</div>
+{{- end -}}
+
+{{- if gt (len $t.trend.labels) 1 -}}
+{{- $trCfg := dict "kind" "trend_line" "labels" $t.trend.labels "values" $t.trend.durations "statuses" $t.trend.statuses -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">Duration &amp; Verdict Trend (Recent Runs)</div>
+  <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-trend"></div>
+  <script type="application/json" id="nv-chart-{{ $tid }}-trend">{{ $trCfg | jsonify | safeJS }}</script>
+</div>
+{{- end -}}
+
+{{- if gt (len $t.suite_matrix) 0 -}}
+<h2 class="nv-section-title">Suite × Run Matrix (Last 10 Runs)</h2>
+<div class="nv-matrix-wrap">
+  <table class="nv-matrix">
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th>Recent Runs (newest first)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $t.suite_matrix -}}
+      <tr>
+        <td><code>{{ .suite_id }}</code></td>
+        <td>
+          <div class="nv-matrix-cells">
+            {{- range .cells -}}
+            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .run_id }} ({{ .duration_sec }}s)">
+              <span>{{ .status }}</span>
+              <small>{{ .commit }}</small>
+            </a>
+            {{- end -}}
+          </div>
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+</div>
+{{- end -}}
+
+<p class="nv-note"><strong>Target compatibility:</strong> {{ $t.pg_major }} (<code>USING {{ $t.table_am }}</code> vs <code>{{ $t.reference_am }}</code>).</p>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss" crossorigin="anonymous"></script>
+<script defer src="{{ "js/naati-charts.js" | relURL }}"></script>
+{{- end -}}
+{{- end -}}

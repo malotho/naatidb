@@ -1,0 +1,9 @@
+site/public/
+site/resources/
+site/static/reports/
+site/static/charts/
+_prev_history/
+_new_history/
+.DS_Store
+__pycache__/
+*.pyc

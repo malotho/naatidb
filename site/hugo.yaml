@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+baseURL: "https://malotho.github.io/naatidb/"
+title: NaatiDB
+
+enableRobotsTXT: true
+enableGitInfo: true
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Docs
+      pageRef: /docs
+      weight: 1
+    - name: Verification
+      pageRef: /docs/verification
+      weight: 2
+    - name: Benchmarks
+      pageRef: /docs/benchmarks
+      weight: 3
+    - name: Soak & Chaos
+      pageRef: /docs/soak-and-chaos
+      weight: 4
+    - name: PG Compat
+      pageRef: /docs/compatibility
+      weight: 5
+    - name: Search
+      weight: 6
+      params:
+        type: search
+    - name: pg-engine-verify ↗
+      url: "https://github.com/malotho/pg-engine-verify"
+      weight: 7
+    - name: GitHub
+      weight: 8
+      url: "https://github.com/malotho/naatidb"
+      params:
+        icon: github
+
+params:
+  description: "PostgreSQL 18 columnar-native storage engine — clear per-track verification status, buildfarm matrix, benchmarks, and trend charts."
+
+  theme:
+    default: dark
+    displayToggle: true
+
+  navbar:
+    displayTitle: true
+
+  page:
+    width: wide
+
+  footer:
+    displayCopyright: true
+    displayPoweredBy: false
+
+  editURL:
+    enable: true
+    base: "https://github.com/malotho/naatidb/edit/main/site/content"

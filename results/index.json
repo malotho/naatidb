@@ -1,0 +1,36 @@
+{
+  "public_tracks": [
+    "acid",
+    "bench",
+    "chaos",
+    "fuzz",
+    "soak",
+    "sql"
+  ],
+  "tracks": {
+    "sql": {
+      "latest_run_id": "51577662213-sql",
+      "overall_status": "PASS",
+      "generated_at": "2026-12-24T11:43:10.541650+00:00",
+      "engine_commit": "284f34b",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "SKIP": 0,
+        "WARN": 0
+      }
+    },
+    "acid": {
+      "latest_run_id": "51580468421-acid",
+      "overall_status": "PASS",
+      "generated_at": "2026-12-24T12:01:57.309037+00:00",
+      "engine_commit": "284f34b",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "SKIP": 1,
+        "WARN": 0
+      }
+    }
+  }
+}

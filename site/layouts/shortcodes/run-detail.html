@@ -1,0 +1,59 @@
+{{- $data := site.Data.verification -}}
+{{- $tid := .Get "track" -}}
+{{- $rid := .Get "run" -}}
+{{- $t := index $data.by_id $tid -}}
+{{- $run := false -}}
+{{- if $t -}}
+  {{- range $t.runs -}}
+    {{- if eq .run_id $rid -}}
+      {{- $run = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $run -}}
+<p class="nv-note">Run summary not found.</p>
+{{- else -}}
+<a class="nv-back" href="{{ $t.url }}">← Back to {{ $t.short }} track</a>
+
+<div class="nv-banner nv-card-{{ $run.status }}">
+  <div class="nv-banner-head">
+    <div>
+      <span class="nv-track-tag">{{ $t.short }}</span>
+      <strong style="margin-left: 0.45rem;">Run <code>{{ $run.run_id }}</code></strong>
+    </div>
+    <span class="nv-pill nv-pill-{{ $run.status }}">{{ $run.status }}</span>
+  </div>
+  <div class="nv-meta-grid">
+    <span><strong>Commit:</strong> <code>{{ $run.engine_commit }}</code></span>
+    <span><strong>Engine:</strong> <code>{{ $run.table_am }}</code> vs <code>{{ $run.reference_am }}</code></span>
+    <span><strong>Duration:</strong> {{ $run.total_duration_sec }}s</span>
+    <span><strong>Time:</strong> {{ $run.generated_at }}</span>
+    <span><strong>Compatibility:</strong> {{ $run.pg_major }}</span>
+  </div>
+</div>
+
+<div class="nv-matrix-wrap">
+  <table class="nv-matrix">
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th>Status</th>
+        <th style="text-align: right;">Time</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $run.suites -}}
+      <tr>
+        <td><code>{{ .suite_id }}</code></td>
+        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
+        <td style="text-align: right; white-space: nowrap;">{{ .duration_sec }}s</td>
+        <td>{{ .summary }}</td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+</div>
+
+<p class="nv-note">Verified using the open-source <a href="https://github.com/malotho/pg-engine-verify">pg-engine-verify</a> harness.</p>
+{{- end -}}

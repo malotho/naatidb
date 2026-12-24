@@ -1,0 +1,35 @@
+{{- $data := site.Data.verification -}}
+{{- $idsParam := .Get "ids" | default "sql,acid,bench,fuzz,soak,chaos" -}}
+{{- $wanted := split $idsParam "," -}}
+{{- if $data -}}
+<div class="nv-track-grid">
+  {{- range $wanted -}}
+    {{- $tid := trim . " " -}}
+    {{- with index $data.by_id $tid -}}
+    {{- $total := add (add .counts.PASS .counts.FAIL) (add .counts.WARN .counts.SKIP) -}}
+    <a class="nv-card nv-card-{{ .status }}" href="{{ .url }}">
+      <div>
+        <div class="nv-card-top">
+          <span class="nv-track-tag">{{ .short }}</span>
+          <span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span>
+        </div>
+        <div class="nv-card-title">{{ .title }}</div>
+        <div class="nv-card-headline">{{ .headline }}</div>
+        {{- if gt $total 0 -}}
+        <div class="nv-bar">
+          {{- if gt .counts.PASS 0 -}}<div class="nv-bar-pass" style="width: {{ div (mul .counts.PASS 100.0) $total }}%"></div>{{- end -}}
+          {{- if gt .counts.FAIL 0 -}}<div class="nv-bar-fail" style="width: {{ div (mul .counts.FAIL 100.0) $total }}%"></div>{{- end -}}
+          {{- if gt .counts.WARN 0 -}}<div class="nv-bar-warn" style="width: {{ div (mul .counts.WARN 100.0) $total }}%"></div>{{- end -}}
+          {{- if gt .counts.SKIP 0 -}}<div class="nv-bar-skip" style="width: {{ div (mul .counts.SKIP 100.0) $total }}%"></div>{{- end -}}
+        </div>
+        {{- end -}}
+      </div>
+      <div class="nv-card-meta">
+        <span><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .total_duration_sec }}s{{ else }}{{ .cadence }}{{ end }}</span>
+        <span class="nv-card-cta">Open track →</span>
+      </div>
+    </a>
+    {{- end -}}
+  {{- end -}}
+</div>
+{{- end -}}

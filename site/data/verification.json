@@ -1,0 +1,1156 @@
+{
+  "updated_at": "2026-12-24 15:11 UTC",
+  "base_url_path": "/naatidb",
+  "total_tracks": 6,
+  "active_tracks": 2,
+  "passing_tracks": 2,
+  "failing_tracks": 0,
+  "tracks": [
+    {
+      "id": "sql",
+      "short": "SQL",
+      "title": "SQL Correctness & Drivers",
+      "description": "SQLLogicTest differential parity (naati vs heap), pg_regress, SQLsmith AST fuzzing, psycopg3, SQLAlchemy 2, Go pgx/v5, and pg_dump/pg_restore SHA-256.",
+      "cadence": "Every commit / on demand",
+      "lock": "Shared cluster queue",
+      "suites_label": "01, 02, 04, 08",
+      "weight": 1,
+      "has_results": true,
+      "url": "/naatidb/docs/verification/sql/",
+      "headline": "24 logic queries \u00b7 80 AST fuzz (0 crashes)",
+      "charts_svg": [
+        {
+          "name": "suite_durations.svg",
+          "url": "/naatidb/charts/sql/suite_durations.svg"
+        }
+      ],
+      "runs": [
+        {
+          "run_id": "51577662213-sql",
+          "track": "sql",
+          "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/",
+          "status": "PASS",
+          "engine_commit": "284f34b",
+          "generated_at": "2026-12-24 11:43 UTC",
+          "short_ts": "12-24",
+          "total_duration_sec": 14.77,
+          "table_am": "naati",
+          "reference_am": "heap",
+          "pg_major": "PostgreSQL 18",
+          "counts": {
+            "PASS": 4,
+            "FAIL": 0,
+            "WARN": 0,
+            "SKIP": 0
+          },
+          "suites": [
+            {
+              "suite_id": "01_sqllogictest",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 2.99,
+              "summary": "All 24 queries & 16 statements passed with exact naati==heap + naati.enable_vector_scan=off parity",
+              "metrics": {
+                "test_files": 4,
+                "statements": 16,
+                "queries": 24,
+                "differential_am": true,
+                "alt_guc_checked": true,
+                "failures": 0
+              }
+            },
+            {
+              "suite_id": "02_pg_regress_isolation",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 6.27,
+              "summary": "Standalone 6/6 passed",
+              "metrics": {
+                "standalone_passed": 6,
+                "standalone_failed": 0,
+                "pg_regress_ran": false,
+                "pg_regress_passed": 0,
+                "pg_regress_failed": 0,
+                "isolation_ran": false,
+                "isolation_passed": 0,
+                "isolation_failed": 0
+              }
+            },
+            {
+              "suite_id": "04_sqlsmith_fuzz",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 1.8,
+              "summary": "0 crashes/panics/XX000 across 80 complex AST queries (58 ok)",
+              "metrics": {
+                "queries_executed": 80,
+                "queries_succeeded": 58,
+                "benign_sql_errors": 22,
+                "crashes_or_internal_errors": 0
+              }
+            },
+            {
+              "suite_id": "08_drivers_orm_compat",
+              "layer": "Layer 3: Drivers & Ecosystem",
+              "status": "PASS",
+              "duration_sec": 3.71,
+              "summary": "psycopg3, SQLAlchemy 2 + reflection/DDL, pg_dump/pg_restore SHA-256 parity, Go pgx (PASS)",
+              "metrics": {
+                "psycopg3_wire_copy_notify": "PASS",
+                "sqlalchemy2_orm_reflect_ddl": "PASS",
+                "go_pgx_v5": "PASS"
+              }
+            }
+          ]
+        }
+      ],
+      "suite_matrix": [
+        {
+          "suite_id": "01_sqllogictest",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 2.99,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "02_pg_regress_isolation",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 6.27,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "04_sqlsmith_fuzz",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 1.8,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "08_drivers_orm_compat",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 3.71,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        }
+      ],
+      "trend": {
+        "labels": [
+          "284f34b"
+        ],
+        "durations": [
+          14.77
+        ],
+        "statuses": [
+          "PASS"
+        ]
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24 11:43 UTC",
+      "short_ts": "12-24",
+      "total_duration_sec": 14.77,
+      "pg_major": "PostgreSQL 18",
+      "table_am": "naati",
+      "reference_am": "heap",
+      "run_label": "sql-51577662213",
+      "suites": [
+        {
+          "suite_id": "01_sqllogictest",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 2.99,
+          "summary": "All 24 queries & 16 statements passed with exact naati==heap + naati.enable_vector_scan=off parity",
+          "metrics": {
+            "test_files": 4,
+            "statements": 16,
+            "queries": 24,
+            "differential_am": true,
+            "alt_guc_checked": true,
+            "failures": 0
+          }
+        },
+        {
+          "suite_id": "02_pg_regress_isolation",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 6.27,
+          "summary": "Standalone 6/6 passed",
+          "metrics": {
+            "standalone_passed": 6,
+            "standalone_failed": 0,
+            "pg_regress_ran": false,
+            "pg_regress_passed": 0,
+            "pg_regress_failed": 0,
+            "isolation_ran": false,
+            "isolation_passed": 0,
+            "isolation_failed": 0
+          }
+        },
+        {
+          "suite_id": "04_sqlsmith_fuzz",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 1.8,
+          "summary": "0 crashes/panics/XX000 across 80 complex AST queries (58 ok)",
+          "metrics": {
+            "queries_executed": 80,
+            "queries_succeeded": 58,
+            "benign_sql_errors": 22,
+            "crashes_or_internal_errors": 0
+          }
+        },
+        {
+          "suite_id": "08_drivers_orm_compat",
+          "layer": "Layer 3: Drivers & Ecosystem",
+          "status": "PASS",
+          "duration_sec": 3.71,
+          "summary": "psycopg3, SQLAlchemy 2 + reflection/DDL, pg_dump/pg_restore SHA-256 parity, Go pgx (PASS)",
+          "metrics": {
+            "psycopg3_wire_copy_notify": "PASS",
+            "sqlalchemy2_orm_reflect_ddl": "PASS",
+            "go_pgx_v5": "PASS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acid",
+      "short": "ACID",
+      "title": "ACID, Isolation & Crash Safety",
+      "description": "Hermitage isolation matrix, Jepsen/elle-cli SERIALIZABLE transaction graph checking, and isolated SIGKILL crash recovery.",
+      "cadence": "Every commit / daily",
+      "lock": "Shared cluster queue",
+      "suites_label": "05, 06, 07",
+      "weight": 2,
+      "has_results": true,
+      "url": "/naatidb/docs/verification/acid/",
+      "headline": "Hermitage 24/24 \u00b7 Elle 80 txs (0 anomalies)",
+      "charts_svg": [
+        {
+          "name": "suite_durations.svg",
+          "url": "/naatidb/charts/acid/suite_durations.svg"
+        }
+      ],
+      "runs": [
+        {
+          "run_id": "51580468421-acid",
+          "track": "acid",
+          "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/",
+          "status": "PASS",
+          "engine_commit": "284f34b",
+          "generated_at": "2026-12-24 12:01 UTC",
+          "short_ts": "12-24",
+          "total_duration_sec": 65.45,
+          "table_am": "naati",
+          "reference_am": "heap",
+          "pg_major": "PostgreSQL 18",
+          "counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "WARN": 0,
+            "SKIP": 1
+          },
+          "suites": [
+            {
+              "suite_id": "05_hermitage_isolation",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "PASS",
+              "duration_sec": 18.78,
+              "summary": "All 24/24 Hermitage anomaly checks matched PostgreSQL isolation guarantees",
+              "metrics": {
+                "total_checks": 24,
+                "passed": 24,
+                "failed": 0
+              }
+            },
+            {
+              "suite_id": "06_elle_acid_verifier",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "PASS",
+              "duration_sec": 46.67,
+              "summary": "0 ACID anomalies: 200 bank transfers (180 audits) + 80 SERIALIZABLE Elle txs (320 ww/wr/rw edges, acyclic) + official elle-cli (123 txns valid)",
+              "metrics": {
+                "bank_transfers": 200,
+                "bank_audits": 180,
+                "elle_committed_txs": 80,
+                "elle_edges": 320,
+                "elle_retries": 99,
+                "elle_cli_ran": true,
+                "elle_cli_ok_txs": 123,
+                "elle_cli_fail_txs": 246,
+                "elle_cli_info_txs": 0,
+                "chaos_events": 0,
+                "anomalies": 0
+              }
+            },
+            {
+              "suite_id": "07_crash_recovery",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "SKIP",
+              "duration_sec": 0.0,
+              "summary": "Local PG_BIN_DIR lacks extension 'naati' required for isolated SIGKILL test of AM 'naati'",
+              "metrics": {}
+            }
+          ]
+        }
+      ],
+      "suite_matrix": [
+        {
+          "suite_id": "05_hermitage_isolation",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 18.78,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        },
+        {
+          "suite_id": "06_elle_acid_verifier",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 46.67,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        },
+        {
+          "suite_id": "07_crash_recovery",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "SKIP",
+              "duration_sec": 0.0,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        }
+      ],
+      "trend": {
+        "labels": [
+          "284f34b"
+        ],
+        "durations": [
+          65.45
+        ],
+        "statuses": [
+          "PASS"
+        ]
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PASS",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 1
+      },
+      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24 12:01 UTC",
+      "short_ts": "12-24",
+      "total_duration_sec": 65.45,
+      "pg_major": "PostgreSQL 18",
+      "table_am": "naati",
+      "reference_am": "heap",
+      "run_label": "acid-51580468421",
+      "suites": [
+        {
+          "suite_id": "05_hermitage_isolation",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "PASS",
+          "duration_sec": 18.78,
+          "summary": "All 24/24 Hermitage anomaly checks matched PostgreSQL isolation guarantees",
+          "metrics": {
+            "total_checks": 24,
+            "passed": 24,
+            "failed": 0
+          }
+        },
+        {
+          "suite_id": "06_elle_acid_verifier",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "PASS",
+          "duration_sec": 46.67,
+          "summary": "0 ACID anomalies: 200 bank transfers (180 audits) + 80 SERIALIZABLE Elle txs (320 ww/wr/rw edges, acyclic) + official elle-cli (123 txns valid)",
+          "metrics": {
+            "bank_transfers": 200,
+            "bank_audits": 180,
+            "elle_committed_txs": 80,
+            "elle_edges": 320,
+            "elle_retries": 99,
+            "elle_cli_ran": true,
+            "elle_cli_ok_txs": 123,
+            "elle_cli_fail_txs": 246,
+            "elle_cli_info_txs": 0,
+            "chaos_events": 0,
+            "anomalies": 0
+          }
+        },
+        {
+          "suite_id": "07_crash_recovery",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "SKIP",
+          "duration_sec": 0.0,
+          "summary": "Local PG_BIN_DIR lacks extension 'naati' required for isolated SIGKILL test of AM 'naati'",
+          "metrics": {}
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "short": "BENCH",
+      "title": "OLTP, OLAP & HTAP Benchmarks",
+      "description": "TPC-C, pgbench, YCSB/sysbench, TPC-H, TPC-DS, Join Order Benchmark, 43-query ClickBench, and HTAP comparisons.",
+      "cadence": "Nightly",
+      "lock": "Exclusive quiet window",
+      "suites_label": "09\u201316",
+      "weight": 3,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/bench/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    {
+      "id": "fuzz",
+      "short": "FUZZ",
+      "title": "SQLancer Logic Fuzzing",
+      "description": "Automated TLP/NoREC differential logic oracles plus upstream Java SQLancer query partitioning against USING naati.",
+      "cadence": "Nightly / X-hour",
+      "lock": "Shared cluster queue",
+      "suites_label": "03",
+      "weight": 4,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/fuzz/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    {
+      "id": "soak",
+      "short": "SOAK",
+      "title": "Endurance Soak",
+      "description": "Sustained connection-storm resilience, memory/disk soak curves, CMU BenchBase OLTP, and HammerDB TPROC-C.",
+      "cadence": "Release / X-hour",
+      "lock": "Exclusive endurance window",
+      "suites_label": "17, 18, 19, 20",
+      "weight": 5,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/soak/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    {
+      "id": "chaos",
+      "short": "CHAOS",
+      "title": "HA Chaos & Failover",
+      "description": "Live network delays, replica kills, and primary failovers verified continuously by official jepsen-io/elle.",
+      "cadence": "Nightly",
+      "lock": "Exclusive chaos window",
+      "suites_label": "06 + HA Fault Injection",
+      "weight": 6,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/chaos/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    }
+  ],
+  "by_id": {
+    "sql": {
+      "id": "sql",
+      "short": "SQL",
+      "title": "SQL Correctness & Drivers",
+      "description": "SQLLogicTest differential parity (naati vs heap), pg_regress, SQLsmith AST fuzzing, psycopg3, SQLAlchemy 2, Go pgx/v5, and pg_dump/pg_restore SHA-256.",
+      "cadence": "Every commit / on demand",
+      "lock": "Shared cluster queue",
+      "suites_label": "01, 02, 04, 08",
+      "weight": 1,
+      "has_results": true,
+      "url": "/naatidb/docs/verification/sql/",
+      "headline": "24 logic queries \u00b7 80 AST fuzz (0 crashes)",
+      "charts_svg": [
+        {
+          "name": "suite_durations.svg",
+          "url": "/naatidb/charts/sql/suite_durations.svg"
+        }
+      ],
+      "runs": [
+        {
+          "run_id": "51577662213-sql",
+          "track": "sql",
+          "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/",
+          "status": "PASS",
+          "engine_commit": "284f34b",
+          "generated_at": "2026-12-24 11:43 UTC",
+          "short_ts": "12-24",
+          "total_duration_sec": 14.77,
+          "table_am": "naati",
+          "reference_am": "heap",
+          "pg_major": "PostgreSQL 18",
+          "counts": {
+            "PASS": 4,
+            "FAIL": 0,
+            "WARN": 0,
+            "SKIP": 0
+          },
+          "suites": [
+            {
+              "suite_id": "01_sqllogictest",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 2.99,
+              "summary": "All 24 queries & 16 statements passed with exact naati==heap + naati.enable_vector_scan=off parity",
+              "metrics": {
+                "test_files": 4,
+                "statements": 16,
+                "queries": 24,
+                "differential_am": true,
+                "alt_guc_checked": true,
+                "failures": 0
+              }
+            },
+            {
+              "suite_id": "02_pg_regress_isolation",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 6.27,
+              "summary": "Standalone 6/6 passed",
+              "metrics": {
+                "standalone_passed": 6,
+                "standalone_failed": 0,
+                "pg_regress_ran": false,
+                "pg_regress_passed": 0,
+                "pg_regress_failed": 0,
+                "isolation_ran": false,
+                "isolation_passed": 0,
+                "isolation_failed": 0
+              }
+            },
+            {
+              "suite_id": "04_sqlsmith_fuzz",
+              "layer": "Layer 1: SQL Correctness",
+              "status": "PASS",
+              "duration_sec": 1.8,
+              "summary": "0 crashes/panics/XX000 across 80 complex AST queries (58 ok)",
+              "metrics": {
+                "queries_executed": 80,
+                "queries_succeeded": 58,
+                "benign_sql_errors": 22,
+                "crashes_or_internal_errors": 0
+              }
+            },
+            {
+              "suite_id": "08_drivers_orm_compat",
+              "layer": "Layer 3: Drivers & Ecosystem",
+              "status": "PASS",
+              "duration_sec": 3.71,
+              "summary": "psycopg3, SQLAlchemy 2 + reflection/DDL, pg_dump/pg_restore SHA-256 parity, Go pgx (PASS)",
+              "metrics": {
+                "psycopg3_wire_copy_notify": "PASS",
+                "sqlalchemy2_orm_reflect_ddl": "PASS",
+                "go_pgx_v5": "PASS"
+              }
+            }
+          ]
+        }
+      ],
+      "suite_matrix": [
+        {
+          "suite_id": "01_sqllogictest",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 2.99,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "02_pg_regress_isolation",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 6.27,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "04_sqlsmith_fuzz",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 1.8,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        },
+        {
+          "suite_id": "08_drivers_orm_compat",
+          "cells": [
+            {
+              "run_id": "51577662213-sql",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 3.71,
+              "url": "/naatidb/docs/verification/sql/runs/51577662213-sql/"
+            }
+          ]
+        }
+      ],
+      "trend": {
+        "labels": [
+          "284f34b"
+        ],
+        "durations": [
+          14.77
+        ],
+        "statuses": [
+          "PASS"
+        ]
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PASS",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24 11:43 UTC",
+      "short_ts": "12-24",
+      "total_duration_sec": 14.77,
+      "pg_major": "PostgreSQL 18",
+      "table_am": "naati",
+      "reference_am": "heap",
+      "run_label": "sql-51577662213",
+      "suites": [
+        {
+          "suite_id": "01_sqllogictest",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 2.99,
+          "summary": "All 24 queries & 16 statements passed with exact naati==heap + naati.enable_vector_scan=off parity",
+          "metrics": {
+            "test_files": 4,
+            "statements": 16,
+            "queries": 24,
+            "differential_am": true,
+            "alt_guc_checked": true,
+            "failures": 0
+          }
+        },
+        {
+          "suite_id": "02_pg_regress_isolation",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 6.27,
+          "summary": "Standalone 6/6 passed",
+          "metrics": {
+            "standalone_passed": 6,
+            "standalone_failed": 0,
+            "pg_regress_ran": false,
+            "pg_regress_passed": 0,
+            "pg_regress_failed": 0,
+            "isolation_ran": false,
+            "isolation_passed": 0,
+            "isolation_failed": 0
+          }
+        },
+        {
+          "suite_id": "04_sqlsmith_fuzz",
+          "layer": "Layer 1: SQL Correctness",
+          "status": "PASS",
+          "duration_sec": 1.8,
+          "summary": "0 crashes/panics/XX000 across 80 complex AST queries (58 ok)",
+          "metrics": {
+            "queries_executed": 80,
+            "queries_succeeded": 58,
+            "benign_sql_errors": 22,
+            "crashes_or_internal_errors": 0
+          }
+        },
+        {
+          "suite_id": "08_drivers_orm_compat",
+          "layer": "Layer 3: Drivers & Ecosystem",
+          "status": "PASS",
+          "duration_sec": 3.71,
+          "summary": "psycopg3, SQLAlchemy 2 + reflection/DDL, pg_dump/pg_restore SHA-256 parity, Go pgx (PASS)",
+          "metrics": {
+            "psycopg3_wire_copy_notify": "PASS",
+            "sqlalchemy2_orm_reflect_ddl": "PASS",
+            "go_pgx_v5": "PASS"
+          }
+        }
+      ]
+    },
+    "acid": {
+      "id": "acid",
+      "short": "ACID",
+      "title": "ACID, Isolation & Crash Safety",
+      "description": "Hermitage isolation matrix, Jepsen/elle-cli SERIALIZABLE transaction graph checking, and isolated SIGKILL crash recovery.",
+      "cadence": "Every commit / daily",
+      "lock": "Shared cluster queue",
+      "suites_label": "05, 06, 07",
+      "weight": 2,
+      "has_results": true,
+      "url": "/naatidb/docs/verification/acid/",
+      "headline": "Hermitage 24/24 \u00b7 Elle 80 txs (0 anomalies)",
+      "charts_svg": [
+        {
+          "name": "suite_durations.svg",
+          "url": "/naatidb/charts/acid/suite_durations.svg"
+        }
+      ],
+      "runs": [
+        {
+          "run_id": "51580468421-acid",
+          "track": "acid",
+          "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/",
+          "status": "PASS",
+          "engine_commit": "284f34b",
+          "generated_at": "2026-12-24 12:01 UTC",
+          "short_ts": "12-24",
+          "total_duration_sec": 65.45,
+          "table_am": "naati",
+          "reference_am": "heap",
+          "pg_major": "PostgreSQL 18",
+          "counts": {
+            "PASS": 2,
+            "FAIL": 0,
+            "WARN": 0,
+            "SKIP": 1
+          },
+          "suites": [
+            {
+              "suite_id": "05_hermitage_isolation",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "PASS",
+              "duration_sec": 18.78,
+              "summary": "All 24/24 Hermitage anomaly checks matched PostgreSQL isolation guarantees",
+              "metrics": {
+                "total_checks": 24,
+                "passed": 24,
+                "failed": 0
+              }
+            },
+            {
+              "suite_id": "06_elle_acid_verifier",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "PASS",
+              "duration_sec": 46.67,
+              "summary": "0 ACID anomalies: 200 bank transfers (180 audits) + 80 SERIALIZABLE Elle txs (320 ww/wr/rw edges, acyclic) + official elle-cli (123 txns valid)",
+              "metrics": {
+                "bank_transfers": 200,
+                "bank_audits": 180,
+                "elle_committed_txs": 80,
+                "elle_edges": 320,
+                "elle_retries": 99,
+                "elle_cli_ran": true,
+                "elle_cli_ok_txs": 123,
+                "elle_cli_fail_txs": 246,
+                "elle_cli_info_txs": 0,
+                "chaos_events": 0,
+                "anomalies": 0
+              }
+            },
+            {
+              "suite_id": "07_crash_recovery",
+              "layer": "Layer 2: ACID & Crash Safety",
+              "status": "SKIP",
+              "duration_sec": 0.0,
+              "summary": "Local PG_BIN_DIR lacks extension 'naati' required for isolated SIGKILL test of AM 'naati'",
+              "metrics": {}
+            }
+          ]
+        }
+      ],
+      "suite_matrix": [
+        {
+          "suite_id": "05_hermitage_isolation",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 18.78,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        },
+        {
+          "suite_id": "06_elle_acid_verifier",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "PASS",
+              "duration_sec": 46.67,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        },
+        {
+          "suite_id": "07_crash_recovery",
+          "cells": [
+            {
+              "run_id": "51580468421-acid",
+              "commit": "284f34b",
+              "status": "SKIP",
+              "duration_sec": 0.0,
+              "url": "/naatidb/docs/verification/acid/runs/51580468421-acid/"
+            }
+          ]
+        }
+      ],
+      "trend": {
+        "labels": [
+          "284f34b"
+        ],
+        "durations": [
+          65.45
+        ],
+        "statuses": [
+          "PASS"
+        ]
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PASS",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 1
+      },
+      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24 12:01 UTC",
+      "short_ts": "12-24",
+      "total_duration_sec": 65.45,
+      "pg_major": "PostgreSQL 18",
+      "table_am": "naati",
+      "reference_am": "heap",
+      "run_label": "acid-51580468421",
+      "suites": [
+        {
+          "suite_id": "05_hermitage_isolation",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "PASS",
+          "duration_sec": 18.78,
+          "summary": "All 24/24 Hermitage anomaly checks matched PostgreSQL isolation guarantees",
+          "metrics": {
+            "total_checks": 24,
+            "passed": 24,
+            "failed": 0
+          }
+        },
+        {
+          "suite_id": "06_elle_acid_verifier",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "PASS",
+          "duration_sec": 46.67,
+          "summary": "0 ACID anomalies: 200 bank transfers (180 audits) + 80 SERIALIZABLE Elle txs (320 ww/wr/rw edges, acyclic) + official elle-cli (123 txns valid)",
+          "metrics": {
+            "bank_transfers": 200,
+            "bank_audits": 180,
+            "elle_committed_txs": 80,
+            "elle_edges": 320,
+            "elle_retries": 99,
+            "elle_cli_ran": true,
+            "elle_cli_ok_txs": 123,
+            "elle_cli_fail_txs": 246,
+            "elle_cli_info_txs": 0,
+            "chaos_events": 0,
+            "anomalies": 0
+          }
+        },
+        {
+          "suite_id": "07_crash_recovery",
+          "layer": "Layer 2: ACID & Crash Safety",
+          "status": "SKIP",
+          "duration_sec": 0.0,
+          "summary": "Local PG_BIN_DIR lacks extension 'naati' required for isolated SIGKILL test of AM 'naati'",
+          "metrics": {}
+        }
+      ]
+    },
+    "bench": {
+      "id": "bench",
+      "short": "BENCH",
+      "title": "OLTP, OLAP & HTAP Benchmarks",
+      "description": "TPC-C, pgbench, YCSB/sysbench, TPC-H, TPC-DS, Join Order Benchmark, 43-query ClickBench, and HTAP comparisons.",
+      "cadence": "Nightly",
+      "lock": "Exclusive quiet window",
+      "suites_label": "09\u201316",
+      "weight": 3,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/bench/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    "fuzz": {
+      "id": "fuzz",
+      "short": "FUZZ",
+      "title": "SQLancer Logic Fuzzing",
+      "description": "Automated TLP/NoREC differential logic oracles plus upstream Java SQLancer query partitioning against USING naati.",
+      "cadence": "Nightly / X-hour",
+      "lock": "Shared cluster queue",
+      "suites_label": "03",
+      "weight": 4,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/fuzz/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    "soak": {
+      "id": "soak",
+      "short": "SOAK",
+      "title": "Endurance Soak",
+      "description": "Sustained connection-storm resilience, memory/disk soak curves, CMU BenchBase OLTP, and HammerDB TPROC-C.",
+      "cadence": "Release / X-hour",
+      "lock": "Exclusive endurance window",
+      "suites_label": "17, 18, 19, 20",
+      "weight": 5,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/soak/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    },
+    "chaos": {
+      "id": "chaos",
+      "short": "CHAOS",
+      "title": "HA Chaos & Failover",
+      "description": "Live network delays, replica kills, and primary failovers verified continuously by official jepsen-io/elle.",
+      "cadence": "Nightly",
+      "lock": "Exclusive chaos window",
+      "suites_label": "06 + HA Fault Injection",
+      "weight": 6,
+      "has_results": false,
+      "url": "/naatidb/docs/verification/chaos/",
+      "headline": "Awaiting first CI run",
+      "charts_svg": [],
+      "runs": [],
+      "suite_matrix": [],
+      "trend": {
+        "labels": [],
+        "durations": [],
+        "statuses": []
+      },
+      "soak_curve": null,
+      "oltp_bars": [],
+      "clickbench": null,
+      "status": "PENDING",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "WARN": 0,
+        "SKIP": 0
+      },
+      "engine_commit": "\u2014",
+      "generated_at": "Awaiting first CI run",
+      "short_ts": "\u2014",
+      "total_duration_sec": 0.0,
+      "suites": []
+    }
+  }
+}

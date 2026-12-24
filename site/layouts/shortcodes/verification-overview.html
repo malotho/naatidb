@@ -1,0 +1,110 @@
+{{- $data := site.Data.verification -}}
+{{- if not $data -}}
+<p class="nv-note">No verification data generated yet.</p>
+{{- else -}}
+<div class="nv-kpi-strip">
+  <div class="nv-kpi">
+    <div class="nv-kpi-label">Public Tracks</div>
+    <div class="nv-kpi-value">{{ $data.total_tracks }}</div>
+  </div>
+  <div class="nv-kpi">
+    <div class="nv-kpi-label">Passing</div>
+    <div class="nv-kpi-value" style="color: var(--nv-pass-fg);">{{ $data.passing_tracks }}</div>
+  </div>
+  <div class="nv-kpi">
+    <div class="nv-kpi-label">Failing</div>
+    <div class="nv-kpi-value" style="color: var(--nv-fail-fg);">{{ $data.failing_tracks }}</div>
+  </div>
+  <div class="nv-kpi">
+    <div class="nv-kpi-label">Pending First Run</div>
+    <div class="nv-kpi-value">{{ sub $data.total_tracks $data.active_tracks }}</div>
+  </div>
+</div>
+
+<div class="nv-track-grid">
+  {{- range $data.tracks -}}
+  {{- $total := add (add .counts.PASS .counts.FAIL) (add .counts.WARN .counts.SKIP) -}}
+  <a class="nv-card nv-card-{{ .status }}" href="{{ .url }}">
+    <div>
+      <div class="nv-card-top">
+        <span class="nv-track-tag">{{ .short }}</span>
+        <span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span>
+      </div>
+      <div class="nv-card-title">{{ .title }}</div>
+      <div class="nv-card-headline">{{ .headline }}</div>
+      {{- if gt $total 0 -}}
+      <div class="nv-bar" title="{{ .counts.PASS }} pass / {{ .counts.FAIL }} fail / {{ .counts.WARN }} warn / {{ .counts.SKIP }} skip">
+        {{- if gt .counts.PASS 0 -}}<div class="nv-bar-pass" style="width: {{ div (mul .counts.PASS 100.0) $total }}%"></div>{{- end -}}
+        {{- if gt .counts.FAIL 0 -}}<div class="nv-bar-fail" style="width: {{ div (mul .counts.FAIL 100.0) $total }}%"></div>{{- end -}}
+        {{- if gt .counts.WARN 0 -}}<div class="nv-bar-warn" style="width: {{ div (mul .counts.WARN 100.0) $total }}%"></div>{{- end -}}
+        {{- if gt .counts.SKIP 0 -}}<div class="nv-bar-skip" style="width: {{ div (mul .counts.SKIP 100.0) $total }}%"></div>{{- end -}}
+      </div>
+      {{- end -}}
+    </div>
+    <div class="nv-card-meta">
+      <span><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .total_duration_sec }}s{{ else }}{{ .cadence }}{{ end }}</span>
+      <span class="nv-card-cta">Open track →</span>
+    </div>
+  </a>
+  {{- end -}}
+</div>
+
+<h2 class="nv-section-title">Recent Run Matrix</h2>
+<div class="nv-matrix-wrap">
+  <table class="nv-matrix">
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Latest</th>
+        <th>Cadence / Lock</th>
+        <th>Recent Runs (newest first)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $data.tracks -}}
+      <tr>
+        <td><a href="{{ .url }}"><strong>{{ .short }}</strong> — {{ .title }}</a></td>
+        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
+        <td>{{ .cadence }}<br><small style="color: var(--nv-subtle);">{{ .lock }}</small></td>
+        <td>
+          {{- if .runs -}}
+          <div class="nv-matrix-cells">
+            {{- range .runs -}}
+            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .generated_at }} ({{ .total_duration_sec }}s)">
+              <span>{{ .status }}</span>
+              <small>{{ .engine_commit }}</small>
+            </a>
+            {{- end -}}
+          </div>
+          {{- else -}}
+          <span style="color: var(--nv-subtle);">Awaiting first run</span>
+          {{- end -}}
+        </td>
+      </tr>
+      {{- end -}}
+    </tbody>
+  </table>
+</div>
+
+{{- $activeLabels := slice -}}
+{{- $activeVals := slice -}}
+{{- $activeSts := slice -}}
+{{- range $data.tracks -}}
+  {{- if .has_results -}}
+    {{- $activeLabels = $activeLabels | append .short -}}
+    {{- $activeVals = $activeVals | append .total_duration_sec -}}
+    {{- $activeSts = $activeSts | append .status -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $activeLabels) 0 -}}
+{{- $chartCfg := dict "kind" "suite_bars" "labels" $activeLabels "values" $activeVals "statuses" $activeSts -}}
+<div class="nv-chart-box">
+  <div class="nv-chart-title">Latest Track Execution Time (seconds)</div>
+  <div class="nv-echarts" data-naati-chart="nv-overview-durations"></div>
+  <script type="application/json" id="nv-overview-durations">{{ $chartCfg | jsonify | safeJS }}</script>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" integrity="sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss" crossorigin="anonymous"></script>
+<script defer src="{{ "js/naati-charts.js" | relURL }}"></script>
+{{- end -}}
+<p class="nv-note">Last site build: <code>{{ $data.updated_at }}</code></p>
+{{- end -}}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-24T11:43:10.541650+00:00",
+  "track": "sql",
+  "profile": "track",
+  "quick_mode": true,
+  "engine_name": "NaatiDB",
+  "engine_commit": "284f34b",
+  "run_label": "sql-51577662213",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 4,
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "SKIP": 0,
+    "WARN": 0
+  },
+  "total_duration_sec": 14.77,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "01_sqllogictest",
+      "layer": "Layer 1: SQL Correctness",
+      "status": "PASS",
+      "duration_sec": 2.992,
+      "summary": "All 24 queries & 16 statements passed with exact naati==heap + naati.enable_vector_scan=off parity",
+      "metrics": {
+        "test_files": 4,
+        "statements": 16,
+        "queries": 24,
+        "differential_am": true,
+        "alt_guc_checked": true,
+        "failures": 0
+      },
+      "finished_at": "2026-12-24T11:42:50.243907+00:00"
+    },
+    {
+      "suite_id": "02_pg_regress_isolation",
+      "layer": "Layer 1: SQL Correctness",
+      "status": "PASS",
+      "duration_sec": 6.273,
+      "summary": "Standalone 6/6 passed",
+      "metrics": {
+        "standalone_passed": 6,
+        "standalone_failed": 0,
+        "pg_regress_ran": false,
+        "pg_regress_passed": 0,
+        "pg_regress_failed": 0,
+        "isolation_ran": false,
+        "isolation_passed": 0,
+        "isolation_failed": 0
+      },
+      "finished_at": "2026-12-24T11:42:57.866612+00:00"
+    },
+    {
+      "suite_id": "04_sqlsmith_fuzz",
+      "layer": "Layer 1: SQL Correctness",
+      "status": "PASS",
+      "duration_sec": 1.798,
+      "summary": "0 crashes/panics/XX000 across 80 complex AST queries (58 ok)",
+      "metrics": {
+        "queries_executed": 80,
+        "queries_succeeded": 58,
+        "benign_sql_errors": 22,
+        "crashes_or_internal_errors": 0
+      },
+      "finished_at": "2026-12-24T11:43:01.103051+00:00"
+    },
+    {
+      "suite_id": "08_drivers_orm_compat",
+      "layer": "Layer 3: Drivers & Ecosystem",
+      "status": "PASS",
+      "duration_sec": 3.709,
+      "summary": "psycopg3, SQLAlchemy 2 + reflection/DDL, pg_dump/pg_restore SHA-256 parity, Go pgx (PASS)",
+      "metrics": {
+        "psycopg3_wire_copy_notify": "PASS",
+        "sqlalchemy2_orm_reflect_ddl": "PASS",
+        "go_pgx_v5": "PASS"
+      },
+      "finished_at": "2026-12-24T11:43:07.084903+00:00"
+    }
+  ]
+}
