@@ -21,10 +21,10 @@
       }
     },
     "acid": {
-      "latest_run_id": "51580468421-acid",
+      "latest_run_id": "51615082320-acid",
       "overall_status": "PASS",
-      "generated_at": "2026-12-24T12:01:57.309037+00:00",
-      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24T15:32:20.461917+00:00",
+      "engine_commit": "081c203",
       "counts": {
         "PASS": 2,
         "FAIL": 0,
