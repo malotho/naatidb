@@ -9,10 +9,10 @@
   ],
   "tracks": {
     "sql": {
-      "latest_run_id": "51577662213-sql",
+      "latest_run_id": "51615082320-sql",
       "overall_status": "PASS",
-      "generated_at": "2026-12-24T11:43:10.541650+00:00",
-      "engine_commit": "284f34b",
+      "generated_at": "2026-12-24T15:30:54.718232+00:00",
+      "engine_commit": "081c203",
       "counts": {
         "PASS": 4,
         "FAIL": 0,
