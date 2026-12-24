@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-24T23:11:31.977760+00:00",
+  "track": "chaos",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "chaos-51629587757",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 1,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIP": 0,
+    "WARN": 0
+  },
+  "total_duration_sec": 183.55,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "06_elle_acid_verifier",
+      "layer": "Layer 2: ACID & Crash Safety",
+      "status": "PASS",
+      "duration_sec": 183.547,
+      "summary": "0 ACID anomalies under live chaos: official jepsen-io/elle verified 4354 committed txns across 5 fault rounds as SERIALIZABLE",
+      "metrics": {
+        "bank_transfers": 0,
+        "bank_audits": 0,
+        "elle_committed_txs": 0,
+        "elle_edges": 0,
+        "elle_retries": 0,
+        "elle_cli_ran": true,
+        "elle_cli_ok_txs": 4354,
+        "elle_cli_fail_txs": 6999,
+        "elle_cli_info_txs": 6,
+        "chaos_events": 5,
+        "anomalies": 0
+      },
+      "finished_at": "2026-12-24T23:11:31.463544+00:00"
+    }
+  ]
+}
