@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:59 UTC",
+  "updated_at": "2026-12-25 18:16 UTC",
   "base_url_path": "/naatidb",
   "total_tracks": 6,
   "active_tracks": 6,
@@ -9,6 +9,162 @@
   "total_elle_txs": "4,465",
   "total_fuzz_queries": "5,487",
   "total_soak_ops": "1,066,551",
+  "harness_groups": [
+    {
+      "num": "01",
+      "category": "SQL Correctness & Fuzzing",
+      "track_url": "/naatidb/docs/verification/sql/",
+      "tools": [
+        {
+          "name": "SQLancer (Java)",
+          "role": "TLP, NoREC & Query Partitioning differential logic fuzzer",
+          "status": "PASS",
+          "metric": "4,137q \u00b7 0 bugs",
+          "url": "/naatidb/docs/verification/fuzz/"
+        },
+        {
+          "name": "SQLsmith",
+          "role": "Random complex SQL AST crash & internal-error fuzzer",
+          "status": "PASS",
+          "metric": "300 AST \u00b7 0 crashes",
+          "url": "/naatidb/docs/verification/sql/"
+        },
+        {
+          "name": "SQLLogicTest",
+          "role": "3VL, NULL, JOIN, CTE & window differential naati == heap oracle",
+          "status": "PASS",
+          "metric": "24 queries \u00b7 exact parity",
+          "url": "/naatidb/docs/verification/sql/"
+        },
+        {
+          "name": "pg_regress & Isolation",
+          "role": "PostgreSQL 18 regression suite & standalone isolation checks",
+          "status": "PASS",
+          "metric": "6/6 standalone",
+          "url": "/naatidb/docs/verification/sql/"
+        }
+      ]
+    },
+    {
+      "num": "02",
+      "category": "ACID, Isolation & Chaos",
+      "track_url": "/naatidb/docs/verification/acid/",
+      "tools": [
+        {
+          "name": "Jepsen / Elle (elle-cli)",
+          "role": "Official SERIALIZABLE transaction dependency-graph verifier",
+          "status": "PASS",
+          "metric": "4,465 txs \u00b7 0 anomalies",
+          "url": "/naatidb/docs/verification/chaos/"
+        },
+        {
+          "name": "Hermitage",
+          "role": "Kleppmann's 24-check SQL transaction isolation anomaly matrix",
+          "status": "PASS",
+          "metric": "24/24 checks",
+          "url": "/naatidb/docs/verification/acid/"
+        },
+        {
+          "name": "HA Fault Injection",
+          "role": "Live replica kills, primary failover & network latency under Elle",
+          "status": "PASS",
+          "metric": "5 fault rounds",
+          "url": "/naatidb/docs/verification/chaos/"
+        },
+        {
+          "name": "SIGKILL Crash & pg_amcheck",
+          "role": "Repeated hard-kill WAL durability & index structural verification",
+          "status": "HARNESS",
+          "metric": "Local engine mode",
+          "url": "/naatidb/docs/verification/acid/"
+        }
+      ]
+    },
+    {
+      "num": "03",
+      "category": "OLTP & Endurance Soak",
+      "track_url": "/naatidb/docs/verification/soak/",
+      "tools": [
+        {
+          "name": "CMU BenchBase",
+          "role": "Official Java TPC-C, YCSB & SmallBank endurance suite",
+          "status": "PASS",
+          "metric": "3h 00m TPC-C",
+          "url": "/naatidb/docs/verification/soak/"
+        },
+        {
+          "name": "HammerDB (TPROC-C)",
+          "role": "TPC-Council PostgreSQL OLTP endurance benchmark",
+          "status": "HARNESS",
+          "metric": "Docker / opt-in",
+          "url": "/naatidb/docs/verification/soak/"
+        },
+        {
+          "name": "pgbench & PostgresBench",
+          "role": "Standard PostgreSQL RW & prepared RO throughput + invariants",
+          "status": "PASS",
+          "metric": "348 RO TPS",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "YCSB & Sysbench",
+          "role": "Workloads A/C/F + indexed point-lookup & update stress",
+          "status": "PASS",
+          "metric": "A / C / F + point",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "Mixed Soak & 80-Client Storm",
+          "role": "Multi-hour RSS/disk leak watch, live online DDL & burst storm",
+          "status": "PASS",
+          "metric": "1,066,551 ops \u00b7 0 errs",
+          "url": "/naatidb/docs/verification/soak/"
+        }
+      ]
+    },
+    {
+      "num": "04",
+      "category": "Analytics, HTAP & Drivers",
+      "track_url": "/naatidb/docs/verification/bench/",
+      "tools": [
+        {
+          "name": "ClickBench (43 Queries)",
+          "role": "105-column analytical suite + storage footprint vs heap",
+          "status": "PASS",
+          "metric": "43/43 \u00b7 12.78\u00d7 smaller",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "TPC-H & TPC-DS",
+          "role": "22 TPC-H + 10 star-schema TPC-DS differential parity queries",
+          "status": "PASS",
+          "metric": "32/32 exact parity",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "Join Order Benchmark (IMDB)",
+          "role": "Upstream 40-query multi-way join planner & executor parity",
+          "status": "PASS",
+          "metric": "40/40 queries",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "TPC-CH (Live HTAP)",
+          "role": "Concurrent OLTP writes + OLAP scans + live compaction",
+          "status": "PASS",
+          "metric": "0 torn snapshots",
+          "url": "/naatidb/docs/verification/bench/"
+        },
+        {
+          "name": "psycopg3 \u00b7 SQLAlchemy 2 \u00b7 Go pgx/v5",
+          "role": "Wire protocol, COPY, ORM reflection & pg_dump/pg_restore SHA-256",
+          "status": "PASS",
+          "metric": "All 3 drivers",
+          "url": "/naatidb/docs/verification/sql/"
+        }
+      ]
+    }
+  ],
   "tracks": [
     {
       "id": "sql",

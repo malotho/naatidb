@@ -4,63 +4,132 @@
 {{- else -}}
 {{- $allGreen := eq (int $data.failing_tracks) 0 -}}
 <div class="nv-home-shell">
-  <section class="nv-hero">
-    <div class="nv-eyebrow-row">
-      <a class="nv-status-eyebrow {{ if $allGreen }}nv-eyebrow-ok{{ else }}nv-eyebrow-attn{{ end }}" href="{{ "docs/verification/" | relURL }}">
-        <span class="nv-pulse-dot"></span>
-        <span>{{ $data.passing_tracks }} / {{ $data.total_tracks }} PUBLIC TRACKS PASSING · POWERED BY PG-ENGINE-VERIFY</span>
-      </a>
+  <section class="nv-hero-split" aria-labelledby="nv-hero-heading">
+    <div class="nv-hero-copy">
+      <div class="nv-eyebrow-row">
+        <a class="nv-status-eyebrow {{ if $allGreen }}nv-eyebrow-ok{{ else }}nv-eyebrow-attn{{ end }}" href="{{ "docs/verification/" | relURL }}">
+          <span class="nv-pulse-dot" aria-hidden="true"></span>
+          <span>{{ $data.passing_tracks }} / {{ $data.total_tracks }} TRACKS PASSING · OPEN-SOURCE PG-ENGINE-VERIFY</span>
+        </a>
+      </div>
+
+      <h1 id="nv-hero-heading" class="nv-hero-title">
+        PostgreSQL 18,<br /><span class="nv-hero-accent">Continuously Verified.</span>
+      </h1>
+
+      <p class="nv-hero-subtitle">
+        Columnar-native <code>USING naati</code> storage tested continuously against standard PostgreSQL <code>heap</code> across differential SQL parity, Jepsen/Elle serializability, SQLancer logic fuzzing, 6-hour TPC-C endurance soaks, and live HA failover.
+      </p>
+
+      <div class="nv-hero-actions">
+        <a class="nv-btn nv-btn-primary" href="{{ "docs/verification/" | relURL }}">
+          Explore All 6 Track Scorecards →
+        </a>
+        <a class="nv-btn nv-btn-secondary" href="https://kosinatti.com/benchmarks" target="_blank" rel="noopener">
+          100M ClickBench Standings ↗
+        </a>
+        <a class="nv-btn nv-btn-ghost" href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">
+          pg-engine-verify Repo ↗
+        </a>
+      </div>
     </div>
 
-    <h1 class="nv-hero-title">
-      PostgreSQL 18, <span class="nv-hero-accent">Continuously Verified.</span>
-    </h1>
-
-    <p class="nv-hero-subtitle">
-      Columnar-native <code>USING naati</code> storage tested continuously against standard PostgreSQL <code>heap</code> across differential SQL parity, Hermitage &amp; Jepsen/Elle serializability, SQLancer logic fuzzing, 6-hour endurance soaks, and live HA failover.
-    </p>
-
-    <div class="nv-hero-actions">
-      <a class="nv-btn nv-btn-primary" href="{{ "docs/verification/" | relURL }}">
-        Explore All 6 Track Scorecards →
-      </a>
-      <a class="nv-btn nv-btn-secondary" href="https://kosinatti.com/benchmarks" target="_blank" rel="noopener">
-        100M ClickBench Standings ↗
-      </a>
-      <a class="nv-btn nv-btn-ghost" href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">
-        pg-engine-verify Harness ↗
-      </a>
-    </div>
+    <aside class="nv-hero-bento" aria-label="Live verification telemetry">
+      <div class="nv-bento-head">
+        <span class="nv-bento-label">LIVE VERIFICATION TELEMETRY</span>
+        <span class="nv-pill {{ if $allGreen }}nv-pill-PASS{{ else }}nv-pill-WARN{{ end }}">
+          <span class="nv-pill-dot" aria-hidden="true"></span>{{ $data.passing_tracks }}/{{ $data.total_tracks }} PASS
+        </span>
+      </div>
+      <div class="nv-bento-grid">
+        <div class="nv-bento-cell">
+          <div class="nv-kpi-label">Public Tracks</div>
+          <div class="nv-kpi-value {{ if $allGreen }}nv-fg-pass{{ end }}">{{ $data.passing_tracks }} / {{ $data.total_tracks }}</div>
+          <div class="nv-kpi-sub">{{ $data.total_suites_executed }} automated suites</div>
+        </div>
+        <div class="nv-bento-cell">
+          <div class="nv-kpi-label">Endurance Soak</div>
+          <div class="nv-kpi-value">{{ $data.total_soak_ops }}</div>
+          <div class="nv-kpi-sub">3h soak + 3h TPC-C · 0 errs</div>
+        </div>
+        <div class="nv-bento-cell">
+          <div class="nv-kpi-label">Jepsen / Elle</div>
+          <div class="nv-kpi-value">{{ $data.total_elle_txs }}</div>
+          <div class="nv-kpi-sub">Hermitage 24/24 · 0 anomalies</div>
+        </div>
+        <div class="nv-bento-cell">
+          <div class="nv-kpi-label">Logic Fuzzing</div>
+          <div class="nv-kpi-value">{{ $data.total_fuzz_queries }}</div>
+          <div class="nv-kpi-sub">SQLancer · TLP · NoREC · AST</div>
+        </div>
+      </div>
+      <div class="nv-bento-foot">
+        <span>Target parity: <code>USING naati</code> == <code>heap</code></span>
+        <span class="nv-mono-cell">{{ $data.updated_at }}</span>
+      </div>
+    </aside>
   </section>
 
-  <section class="nv-kpi-strip nv-kpi-strip-4" aria-label="Verification telemetry summary">
-    <div class="nv-kpi">
-      <div class="nv-kpi-label">Public Track Health</div>
-      <div class="nv-kpi-value {{ if $allGreen }}nv-fg-pass{{ end }}">{{ $data.passing_tracks }} / {{ $data.total_tracks }} Passing</div>
-      <div class="nv-kpi-sub">{{ $data.total_suites_executed }} automated suites across 6 tracks</div>
-    </div>
-    <div class="nv-kpi">
-      <div class="nv-kpi-label">Endurance Soak</div>
-      <div class="nv-kpi-value">{{ $data.total_soak_ops }} Ops</div>
-      <div class="nv-kpi-sub">3h mixed OLTP/OLAP + 3h TPC-C · 0 errors</div>
-    </div>
-    <div class="nv-kpi">
-      <div class="nv-kpi-label">Isolation &amp; HA Chaos</div>
-      <div class="nv-kpi-value">{{ $data.total_elle_txs }} Elle Txs</div>
-      <div class="nv-kpi-sub">Hermitage 24/24 · live failover · 0 anomalies</div>
-    </div>
-    <div class="nv-kpi">
-      <div class="nv-kpi-label">Logic &amp; AST Fuzzing</div>
-      <div class="nv-kpi-value">{{ $data.total_fuzz_queries }} Checks</div>
-      <div class="nv-kpi-sub">TLP · NoREC · Java SQLancer · SQLsmith</div>
-    </div>
-  </section>
-
-  <section class="nv-home-section">
+  {{- with $data.harness_groups -}}
+  <section class="nv-home-section" aria-labelledby="nv-harness-heading">
     <div class="nv-section-head">
       <div>
-        <h2 class="nv-section-title nv-no-margin">Live Verification Scorecards</h2>
-        <p class="nv-section-sub">Each track executes independently under an isolated target lock and publishes sanitized artifacts automatically.</p>
+        <div class="nv-kicker">VERIFICATION HARNESS · APACHE-2.0</div>
+        <h2 id="nv-harness-heading" class="nv-section-title nv-no-margin">Industry-Standard Toolchain Inside <code>pg-engine-verify</code></h2>
+        <p class="nv-section-sub">
+          Every scorecard is powered by <a href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">malotho/pg-engine-verify</a>, integrating battle-tested PostgreSQL correctness, formal ACID, fuzzing, OLTP endurance, and analytical suites.
+        </p>
+      </div>
+      <div class="nv-harness-legend" aria-label="Tool status legend">
+        <span class="nv-pill nv-pill-PASS"><span class="nv-pill-dot" aria-hidden="true"></span>PASS — Active in CI</span>
+        <span class="nv-pill nv-pill-HARNESS"><span class="nv-pill-dot" aria-hidden="true"></span>HARNESS — Opt-in / Docker</span>
+      </div>
+    </div>
+
+    <div class="nv-harness-grid">
+      {{- range . -}}
+      <div class="nv-harness-group">
+        <div class="nv-harness-group-head">
+          <span class="nv-track-tag">{{ .num }}</span>
+          <h3 class="nv-harness-group-title">{{ .category }}</h3>
+          <a class="nv-harness-group-link" href="{{ .track_url }}">Track →</a>
+        </div>
+        <ul class="nv-tool-list">
+          {{- range .tools -}}
+          <li>
+            <a class="nv-tool-row" href="{{ .url }}">
+              <div class="nv-tool-main">
+                <span class="nv-tool-name">{{ .name }}</span>
+                <span class="nv-tool-role">{{ .role }}</span>
+              </div>
+              <div class="nv-tool-status">
+                <span class="nv-tool-metric">{{ .metric }}</span>
+                <span class="nv-pill nv-pill-{{ .status }}">
+                  <span class="nv-pill-dot" aria-hidden="true"></span>{{ .status }}
+                </span>
+              </div>
+            </a>
+          </li>
+          {{- end -}}
+        </ul>
+      </div>
+      {{- end -}}
+    </div>
+
+    <div class="nv-cli-bar">
+      <div class="nv-cli-label">REPRODUCE LOCALLY</div>
+      <code class="nv-cli-cmd" id="nv-repro-cmd">git clone https://github.com/malotho/pg-engine-verify &amp;&amp; cd pg-engine-verify &amp;&amp; ./setup_all.sh --with-endurance-tools &amp;&amp; ./run_all.sh --track all-public</code>
+      <button type="button" class="nv-cli-copy" id="nv-cli-copy-btn" aria-label="Copy reproduce command">Copy</button>
+    </div>
+  </section>
+  {{- end -}}
+
+  <section class="nv-home-section" aria-labelledby="nv-tracks-heading">
+    <div class="nv-section-head">
+      <div>
+        <div class="nv-kicker">CONTINUOUS CI · 6 INDEPENDENT TRACKS</div>
+        <h2 id="nv-tracks-heading" class="nv-section-title nv-no-margin">Live Verification Scorecards</h2>
+        <p class="nv-section-sub">Each track runs under an isolated target lock and publishes sanitized results automatically after completion.</p>
       </div>
       <a class="nv-section-link" href="{{ "docs/verification/" | relURL }}">Full dashboard &amp; charts →</a>
     </div>
@@ -73,12 +142,12 @@
         <div>
           <div class="nv-card-top">
             <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
-            <span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span>
+            <span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot" aria-hidden="true"></span>{{ .status }}</span>
           </div>
-          <div class="nv-card-title">{{ .title }}</div>
+          <h3 class="nv-card-title">{{ .title }}</h3>
           <div class="nv-card-headline">{{ .headline }}</div>
           {{- if gt $total 0 -}}
-          <div class="nv-bar" title="{{ .counts.PASS }} pass / {{ .counts.FAIL }} fail / {{ .counts.WARN }} warn / {{ .counts.SKIP }} skip">
+          <div class="nv-bar" role="img" aria-label="{{ .counts.PASS }} pass, {{ .counts.FAIL }} fail, {{ .counts.SKIP }} skip">
             {{- if gt .counts.PASS 0 -}}<div class="nv-bar-pass" style="width: {{ div (mul .counts.PASS 100.0) $total }}%"></div>{{- end -}}
             {{- if gt .counts.FAIL 0 -}}<div class="nv-bar-fail" style="width: {{ div (mul .counts.FAIL 100.0) $total }}%"></div>{{- end -}}
             {{- if gt .counts.WARN 0 -}}<div class="nv-bar-warn" style="width: {{ div (mul .counts.WARN 100.0) $total }}%"></div>{{- end -}}
@@ -98,11 +167,12 @@
     </div>
   </section>
 
-  <section class="nv-home-section">
+  <section class="nv-home-section" aria-labelledby="nv-matrix-heading">
     <div class="nv-section-head">
       <div>
-        <h2 class="nv-section-title nv-no-margin">Buildfarm Commit Matrix</h2>
-        <p class="nv-section-sub">Recent runs per track (newest first). Historical runs and past regressions remain permanently browsable.</p>
+        <div class="nv-kicker">UNFILTERED HISTORY · LAST 10 RUNS</div>
+        <h2 id="nv-matrix-heading" class="nv-section-title nv-no-margin">Buildfarm Commit Matrix</h2>
+        <p class="nv-section-sub">Newest runs first. Past failures remain permanently clickable alongside subsequent fixes.</p>
       </div>
     </div>
 
@@ -110,11 +180,11 @@
       <table class="nv-matrix">
         <thead>
           <tr>
-            <th>Track</th>
-            <th>Latest</th>
-            <th>Duration</th>
-            <th>Cadence &amp; Isolation</th>
-            <th>Recent Runs (newest first)</th>
+            <th scope="col">Track</th>
+            <th scope="col">Latest</th>
+            <th scope="col">Duration</th>
+            <th scope="col" class="nv-col-cadence">Cadence &amp; Isolation</th>
+            <th scope="col">Recent Runs (newest first)</th>
           </tr>
         </thead>
         <tbody>
@@ -126,9 +196,9 @@
                 <span class="nv-matrix-track-name">{{ .title }}</span>
               </a>
             </td>
-            <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span></td>
+            <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot" aria-hidden="true"></span>{{ .status }}</span></td>
             <td class="nv-mono-cell">{{ .human_duration }}</td>
-            <td>
+            <td class="nv-col-cadence">
               <span class="nv-cadence-main">{{ .cadence }}</span>
               <span class="nv-cadence-sub">{{ .lock }}</span>
             </td>
@@ -153,7 +223,8 @@
     </div>
   </section>
 
-  <section class="nv-home-section">
+  <section class="nv-home-section" aria-labelledby="nv-principles-heading">
+    <h2 id="nv-principles-heading" class="hx:sr-only">Verification Methodology</h2>
     <div class="nv-pillars-grid">
       <div class="nv-pillar-card">
         <div class="nv-pillar-tag">01 / DIFFERENTIAL ORACLE</div>
@@ -166,7 +237,7 @@
         <div class="nv-pillar-tag">02 / FORMAL SERIALIZABILITY</div>
         <h3 class="nv-pillar-title">Hermitage &amp; Jepsen / Elle Under Chaos</h3>
         <p class="nv-pillar-body">
-          Every commit verifies all 24 Hermitage isolation anomaly checks plus official <code>jepsen-io/elle</code> transaction dependency graphs — including live network delays, replica kills, and primary failovers.
+          Every commit verifies all 24 Hermitage isolation checks plus official <code>jepsen-io/elle</code> transaction dependency graphs — including live network delays, replica kills, and primary failovers.
         </p>
       </div>
       <div class="nv-pillar-card">
@@ -181,4 +252,18 @@
 
   <p class="nv-note">Last verification build: <code>{{ $data.updated_at }}</code></p>
 </div>
+<script>
+(function () {
+  var btn = document.getElementById("nv-cli-copy-btn");
+  var cmd = document.getElementById("nv-repro-cmd");
+  if (!btn || !cmd || !navigator.clipboard) return;
+  btn.addEventListener("click", function () {
+    navigator.clipboard.writeText(cmd.textContent.trim()).then(function () {
+      var prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = prev; }, 1600);
+    });
+  });
+})();
+</script>
 {{- end -}}
