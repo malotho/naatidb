@@ -22,10 +22,10 @@
     data-search-open
     aria-haspopup="dialog"
     aria-controls="hextra-search-dialog"
-    aria-label="{{ $placeholder }}"
   >
     {{- partial "utils/icon.html" (dict "name" "search" "attributes" `class="hextra-search-trigger-icon" focusable="false" aria-hidden="true"`) -}}
-    <span class="hextra-search-trigger-label">{{ $placeholder }}</span>
+    <span class="hx:sr-only">{{ $placeholder }}</span>
+    <span class="hextra-search-trigger-label" aria-hidden="true">{{ $placeholder }}</span>
     <kbd class="hextra-search-trigger-kbd" aria-hidden="true">CTRL K</kbd>
   </button>
 {{- end -}}
