@@ -45,10 +45,10 @@
       }
     },
     "chaos": {
-      "latest_run_id": "51629587757-chaos",
+      "latest_run_id": "51774059874-chaos",
       "overall_status": "PASS",
-      "generated_at": "2026-12-24T23:11:31.977760+00:00",
-      "engine_commit": "081c203",
+      "generated_at": "2026-12-25T11:01:08.747959+00:00",
+      "engine_commit": "ea2010d",
       "counts": {
         "PASS": 1,
         "FAIL": 0,
