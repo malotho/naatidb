@@ -57,9 +57,9 @@
       }
     },
     "bench": {
-      "latest_run_id": "51629587757-bench",
+      "latest_run_id": "51724029249-bench",
       "overall_status": "PASS",
-      "generated_at": "2026-12-24T23:15:49.321480+00:00",
+      "generated_at": "2026-12-25T04:31:51.865530+00:00",
       "engine_commit": "081c203",
       "counts": {
         "PASS": 8,
