@@ -69,13 +69,13 @@
       }
     },
     "fuzz": {
-      "latest_run_id": "51629587757-fuzz",
-      "overall_status": "FAIL",
-      "generated_at": "2026-12-24T23:17:03.534063+00:00",
+      "latest_run_id": "51724029249-fuzz",
+      "overall_status": "PASS",
+      "generated_at": "2026-12-25T04:35:13.709777+00:00",
       "engine_commit": "081c203",
       "counts": {
-        "PASS": 0,
-        "FAIL": 1,
+        "PASS": 1,
+        "FAIL": 0,
         "SKIP": 0,
         "WARN": 0
       }

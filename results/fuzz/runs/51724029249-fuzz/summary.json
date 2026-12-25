@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-25T04:35:13.709777+00:00",
+  "track": "fuzz",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "fuzz-51724029249",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 1,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "SKIP": 0,
+    "WARN": 0
+  },
+  "total_duration_sec": 162.49,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "03_sqlancer_fuzz",
+      "layer": "Layer 1: SQL Correctness",
+      "status": "PASS",
+      "duration_sec": 162.491,
+      "summary": "0 logic bugs across 250 TLP + 250 NoREC + 300 naati-vs-heap + 250 alt-GUC + Java SQLancer 4137q (QUERY_PARTITIONING) checks",
+      "metrics": {
+        "iterations": 250,
+        "tlp_checks": 250,
+        "norec_checks": 250,
+        "diff_am_checks": 300,
+        "alt_guc_checks": 250,
+        "base_rows": 1847,
+        "base_agg_sum": 125657,
+        "java_sqlancer_ran": true,
+        "java_sqlancer_oracle": "QUERY_PARTITIONING",
+        "java_sqlancer_queries": 4137,
+        "java_sqlancer_rc": 0,
+        "failures": 0
+      },
+      "finished_at": "2026-12-25T04:35:13.332261+00:00"
+    }
+  ]
+}
