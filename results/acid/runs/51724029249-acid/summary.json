@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-25T04:27:14.078603+00:00",
+  "track": "acid",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "acid-51724029249",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 3,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "SKIP": 1,
+    "WARN": 0
+  },
+  "total_duration_sec": 100.02,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "05_hermitage_isolation",
+      "layer": "Layer 2: ACID & Crash Safety",
+      "status": "PASS",
+      "duration_sec": 16.958,
+      "summary": "All 24/24 Hermitage anomaly checks matched PostgreSQL isolation guarantees",
+      "metrics": {
+        "total_checks": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "finished_at": "2026-12-25T04:25:48.182033+00:00"
+    },
+    {
+      "suite_id": "06_elle_acid_verifier",
+      "layer": "Layer 2: ACID & Crash Safety",
+      "status": "PASS",
+      "duration_sec": 83.059,
+      "summary": "0 ACID anomalies: 625 bank transfers (491 audits) + 248 SERIALIZABLE Elle txs (969 ww/wr/rw edges, acyclic) + official elle-cli (237 txns valid)",
+      "metrics": {
+        "bank_transfers": 625,
+        "bank_audits": 491,
+        "elle_committed_txs": 248,
+        "elle_edges": 969,
+        "elle_retries": 359,
+        "elle_cli_ran": true,
+        "elle_cli_ok_txs": 237,
+        "elle_cli_fail_txs": 551,
+        "elle_cli_info_txs": 0,
+        "chaos_events": 0,
+        "anomalies": 0
+      },
+      "finished_at": "2026-12-25T04:27:12.946608+00:00"
+    },
+    {
+      "suite_id": "07_crash_recovery",
+      "layer": "Layer 2: ACID & Crash Safety",
+      "status": "SKIP",
+      "duration_sec": 0.0,
+      "summary": "Local PG_BIN_DIR lacks extension 'naati' required for isolated SIGKILL test of AM 'naati'",
+      "metrics": {},
+      "finished_at": "2026-12-25T04:27:14.004477+00:00"
+    }
+  ]
+}
