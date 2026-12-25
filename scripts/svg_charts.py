@@ -8,19 +8,19 @@ import os
 from typing import List, Optional, Tuple
 
 
-# Neutral palette readable in both light and dark themes
-BG = "#0f172a"
-PANEL = "#1e293b"
-GRID = "#334155"
-TEXT = "#e2e8f0"
-MUTED = "#94a3b8"
-GREEN = "#22c55e"
-RED = "#ef4444"
-AMBER = "#f59e0b"
-SLATE = "#64748b"
-BLUE = "#38bdf8"
-PURPLE = "#a78bfa"
-TEAL = "#2dd4bf"
+# NaatiDB Obsidian + Teal palette
+BG = "#111113"
+PANEL = "#18181B"
+GRID = "#27272A"
+TEXT = "#FAFAFA"
+MUTED = "#A1A1AA"
+GREEN = "#10B981"
+RED = "#EF4444"
+AMBER = "#F59E0B"
+SLATE = "#71717A"
+BLUE = "#38BDF8"
+PURPLE = "#A78BFA"
+TEAL = "#2DD4BF"
 
 
 def _esc(val: object) -> str:
@@ -35,8 +35,22 @@ def _safe_float(val: object, default: float = 0.0) -> float:
     return f if math.isfinite(f) else default
 
 
+def _fmt_dur(seconds: float) -> str:
+    s = max(0.0, _safe_float(seconds, 0.0))
+    if s <= 0.0:
+        return "0s"
+    if s < 60.0:
+        return f"{s:.1f}s"
+    total = int(round(s))
+    if total < 3600:
+        m, rem = divmod(total, 60)
+        return f"{m}m {rem:02d}s"
+    h, rem = divmod(total, 3600)
+    return f"{h}h {(rem // 60):02d}m"
+
+
 def _status_color(st: str) -> str:
-    return {"PASS": GREEN, "FAIL": RED, "WARN": AMBER, "SKIP": SLATE}.get(st.upper(), BLUE)
+    return {"PASS": GREEN, "FAIL": RED, "WARN": AMBER, "SKIP": SLATE}.get(st.upper(), TEAL)
 
 
 def _fmt_bytes(b: float) -> str:
@@ -62,7 +76,7 @@ def render_suite_durations(summary: dict, out_path: str) -> Optional[str]:
     pad_top = 54
     pad_bottom = 26
     pad_left = 210
-    pad_right = 120
+    pad_right = 130
     width = 820
     height = pad_top + pad_bottom + row_h * len(suites)
     bar_max_w = width - pad_left - pad_right
@@ -72,9 +86,9 @@ def render_suite_durations(summary: dict, out_path: str) -> Optional[str]:
     track = summary.get("track") or summary.get("profile") or "run"
     title = f"Suite Durations & Status — {track} ({summary.get('table_am', 'heap')})"
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif">',
-        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>',
-        f'<text x="20" y="30" fill="{TEXT}" font-size="15" font-weight="700">{_esc(title)}</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="Inter,ui-sans-serif,system-ui,-apple-system,sans-serif">',
+        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}" stroke="{GRID}"/>',
+        f'<text x="20" y="30" fill="{TEXT}" font-size="14" font-weight="700">{_esc(title)}</text>',
     ]
     for i, s in enumerate(suites):
         y = pad_top + i * row_h
@@ -86,7 +100,7 @@ def render_suite_durations(summary: dict, out_path: str) -> Optional[str]:
         parts.append(f'<text x="{pad_left - 10}" y="{y + 15}" fill="{TEXT}" font-size="12" text-anchor="end">{_esc(sid)}</text>')
         parts.append(f'<rect x="{pad_left}" y="{y + 4}" width="{bar_max_w}" height="14" rx="4" fill="{PANEL}"/>')
         parts.append(f'<rect x="{pad_left}" y="{y + 4}" width="{bw:.1f}" height="14" rx="4" fill="{col}"/>')
-        parts.append(f'<text x="{pad_left + bar_max_w + 10}" y="{y + 15}" fill="{col}" font-size="11" font-weight="600">{_esc(st)} {dur:.1f}s</text>')
+        parts.append(f'<text x="{pad_left + bar_max_w + 10}" y="{y + 15}" fill="{col}" font-size="11" font-weight="600">{_esc(st)} {_esc(_fmt_dur(dur))}</text>')
     parts.append("</svg>")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
@@ -124,7 +138,7 @@ def render_soak_telemetry(csv_path: str, out_path: str) -> Optional[str]:
     panels = [
         ("Memory / RSS (MiB)", mems, PURPLE),
         ("Table Storage Footprint (MiB)", disks_mb, TEAL),
-        ("Cumulative Transactions", ops, BLUE),
+        ("Cumulative Transactions", ops, GREEN),
     ]
     width = 820
     panel_h = 115
@@ -134,9 +148,9 @@ def render_soak_telemetry(csv_path: str, out_path: str) -> Optional[str]:
     plot_w = width - pad_l - pad_r
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif">',
-        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>',
-        f'<text x="20" y="30" fill="{TEXT}" font-size="15" font-weight="700">Soak Endurance Telemetry ({x_max:.0f}s, {len(xs)} samples)</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="Inter,ui-sans-serif,system-ui,-apple-system,sans-serif">',
+        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}" stroke="{GRID}"/>',
+        f'<text x="20" y="30" fill="{TEXT}" font-size="14" font-weight="700">Soak Endurance Telemetry ({_esc(_fmt_dur(x_max))}, {len(xs)} samples)</text>',
     ]
     for idx, (label, vals, col) in enumerate(panels):
         top = pad_t + idx * (panel_h + gap)
@@ -150,10 +164,10 @@ def render_soak_telemetry(csv_path: str, out_path: str) -> Optional[str]:
             pts.append((px, py))
         parts.append(f'<rect x="{pad_l}" y="{top}" width="{plot_w}" height="{panel_h}" rx="6" fill="{PANEL}" stroke="{GRID}"/>')
         parts.append(f'<text x="{pad_l + 10}" y="{top + 16}" fill="{TEXT}" font-size="12" font-weight="600">{_esc(label)}</text>')
-        parts.append(f'<text x="{pad_l + plot_w - 10}" y="{top + 16}" fill="{MUTED}" font-size="11" text-anchor="end">start={vals[0]:.1f}  peak={max(vals):.1f}  end={vals[-1]:.1f}</text>')
+        parts.append(f'<text x="{pad_l + plot_w - 10}" y="{top + 16}" fill="{MUTED}" font-size="11" text-anchor="end">start={vals[0]:,.1f}  peak={max(vals):,.1f}  end={vals[-1]:,.1f}</text>')
         parts.append(f'<polyline fill="none" stroke="{col}" stroke-width="2.5" points="{_polyline(pts)}"/>')
     parts.append(f'<text x="{pad_l}" y="{height - 10}" fill="{MUTED}" font-size="11">0s</text>')
-    parts.append(f'<text x="{pad_l + plot_w}" y="{height - 10}" fill="{MUTED}" font-size="11" text-anchor="end">{x_max:.0f}s</text>')
+    parts.append(f'<text x="{pad_l + plot_w}" y="{height - 10}" fill="{MUTED}" font-size="11" text-anchor="end">{_esc(_fmt_dur(x_max))}</text>')
     parts.append("</svg>")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
@@ -179,13 +193,13 @@ def render_clickbench_ratio(summary: dict, out_path: str) -> Optional[str]:
     rw = max(4.0, (r_bytes / max_b) * bar_w)
     footer = f"Rows={_esc(m.get('rows', '?'))} | Queries={_esc(m.get('queries_passed', '?'))}/{_esc(m.get('queries_run', '?'))} | Total query time={_esc(m.get('total_query_ms', '?'))}ms"
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif">',
-        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>',
-        f'<text x="20" y="32" fill="{TEXT}" font-size="15" font-weight="700">ClickBench 105-Column Storage Footprint — {ratio:.2f}x smaller vs {_esc(r_am)}</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="Inter,ui-sans-serif,system-ui,-apple-system,sans-serif">',
+        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}" stroke="{GRID}"/>',
+        f'<text x="20" y="32" fill="{TEXT}" font-size="14" font-weight="700">ClickBench 105-Column Storage Footprint — {ratio:.2f}× smaller vs {_esc(r_am)}</text>',
         f'<text x="{pad_l - 12}" y="76" fill="{TEXT}" font-size="13" text-anchor="end">{_esc(t_am)}</text>',
         f'<rect x="{pad_l}" y="58" width="{bar_w}" height="26" rx="5" fill="{PANEL}"/>',
-        f'<rect x="{pad_l}" y="58" width="{tw:.1f}" height="26" rx="5" fill="{GREEN}"/>',
-        f'<text x="{pad_l + bar_w + 12}" y="76" fill="{GREEN}" font-size="12" font-weight="600">{_esc(_fmt_bytes(t_bytes))}</text>',
+        f'<rect x="{pad_l}" y="58" width="{tw:.1f}" height="26" rx="5" fill="{TEAL}"/>',
+        f'<text x="{pad_l + bar_w + 12}" y="76" fill="{TEAL}" font-size="12" font-weight="600">{_esc(_fmt_bytes(t_bytes))}</text>',
         f'<text x="{pad_l - 12}" y="118" fill="{TEXT}" font-size="13" text-anchor="end">{_esc(r_am)} (ref)</text>',
         f'<rect x="{pad_l}" y="100" width="{bar_w}" height="26" rx="5" fill="{PANEL}"/>',
         f'<rect x="{pad_l}" y="100" width="{rw:.1f}" height="26" rx="5" fill="{SLATE}"/>',
@@ -204,7 +218,7 @@ def render_oltp_throughput(summary: dict, out_path: str) -> Optional[str]:
         sid = s.get("suite_id")
         m = s.get("metrics", {}) or {}
         if sid == "09_tpcc_oltp" and _safe_float(m.get("tps")) > 0:
-            bars.append(("TPC-C (py)", _safe_float(m["tps"]), "TPS", BLUE))
+            bars.append(("TPC-C (py)", _safe_float(m["tps"]), "TPS", TEAL))
         elif sid == "10_pgbench_postgresbench":
             if _safe_float(m.get("rw_tps")) > 0:
                 bars.append(("pgbench RW", _safe_float(m["rw_tps"]), "TPS", TEAL))
@@ -216,7 +230,7 @@ def render_oltp_throughput(summary: dict, out_path: str) -> Optional[str]:
             if _safe_float(m.get("ycsb_C_ops_s")) > 0:
                 bars.append(("YCSB C", _safe_float(m["ycsb_C_ops_s"]), "ops/s", PURPLE))
         elif sid == "19_benchbase" and _safe_float(m.get("goodput_rps")) > 0:
-            bars.append((f"BenchBase {m.get('benchmark', '')}", _safe_float(m["goodput_rps"]), "req/s", BLUE))
+            bars.append((f"BenchBase {str(m.get('benchmark', '')).upper()}", _safe_float(m["goodput_rps"]), "req/s", TEAL))
         elif sid == "20_hammerdb" and _safe_float(m.get("nopm")) > 0:
             bars.append(("HammerDB TPROC-C", _safe_float(m["nopm"]), "NOPM", AMBER))
     if not bars:
@@ -228,9 +242,9 @@ def render_oltp_throughput(summary: dict, out_path: str) -> Optional[str]:
     bar_max_w = width - pad_l - pad_r
     max_v = max(v for _, v, _, _ in bars) or 1.0
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif">',
-        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>',
-        f'<text x="20" y="30" fill="{TEXT}" font-size="15" font-weight="700">OLTP Throughput Summary ({_esc(summary.get("table_am", "heap"))})</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="Inter,ui-sans-serif,system-ui,-apple-system,sans-serif">',
+        f'<rect width="{width}" height="{height}" rx="10" fill="{BG}" stroke="{GRID}"/>',
+        f'<text x="20" y="30" fill="{TEXT}" font-size="14" font-weight="700">OLTP Throughput Summary ({_esc(summary.get("table_am", "heap"))})</text>',
     ]
     for i, (lbl, val, unit, col) in enumerate(bars):
         y = pad_t + i * row_h

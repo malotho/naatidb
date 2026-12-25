@@ -8,11 +8,11 @@
 
 <div class="nv-banner nv-card-{{ $t.status }}">
   <div class="nv-banner-head">
-    <div>
-      <span class="nv-track-tag">{{ $t.short }}</span>
-      <strong style="margin-left: 0.45rem; font-size: 1.08rem;">{{ $t.title }}</strong>
+    <div class="nv-banner-title-group">
+      <span class="nv-track-tag">{{ $t.num }} · {{ $t.short }}</span>
+      <strong class="nv-banner-title">{{ $t.title }}</strong>
     </div>
-    <span class="nv-pill nv-pill-{{ $t.status }}">{{ $t.status }}</span>
+    <span class="nv-pill nv-pill-{{ $t.status }}"><span class="nv-pill-dot"></span>{{ $t.status }}</span>
   </div>
   <p class="nv-banner-desc">{{ $t.description }}</p>
   <div class="nv-meta-grid">
@@ -22,7 +22,7 @@
     {{- if $t.has_results -}}
     <span><strong>Commit:</strong> <code>{{ $t.engine_commit }}</code></span>
     <span><strong>Engine:</strong> <code>{{ $t.table_am }}</code> vs <code>{{ $t.reference_am }}</code></span>
-    <span><strong>Duration:</strong> {{ $t.total_duration_sec }}s</span>
+    <span><strong>Duration:</strong> {{ $t.human_duration }}</span>
     <span><strong>Updated:</strong> {{ $t.generated_at }}</span>
     {{- end -}}
   </div>
@@ -31,11 +31,11 @@
 {{- if not $t.has_results -}}
 <p class="nv-note">No published run yet for <strong>{{ $t.short }}</strong>. Results will appear here automatically after the next scheduled verification run.</p>
 {{- else -}}
-<div class="nv-kpi-strip">
-  <div class="nv-kpi"><div class="nv-kpi-label">Passed</div><div class="nv-kpi-value" style="color: var(--nv-pass-fg);">{{ $t.counts.PASS }}</div></div>
-  <div class="nv-kpi"><div class="nv-kpi-label">Failed</div><div class="nv-kpi-value" style="color: var(--nv-fail-fg);">{{ $t.counts.FAIL }}</div></div>
+<div class="nv-kpi-strip nv-kpi-strip-4">
+  <div class="nv-kpi"><div class="nv-kpi-label">Passed</div><div class="nv-kpi-value nv-fg-pass">{{ $t.counts.PASS }}</div></div>
+  <div class="nv-kpi"><div class="nv-kpi-label">Failed</div><div class="nv-kpi-value {{ if gt $t.counts.FAIL 0 }}nv-fg-fail{{ end }}">{{ $t.counts.FAIL }}</div></div>
   <div class="nv-kpi"><div class="nv-kpi-label">Skipped</div><div class="nv-kpi-value">{{ $t.counts.SKIP }}</div></div>
-  <div class="nv-kpi"><div class="nv-kpi-label">Total Time</div><div class="nv-kpi-value">{{ $t.total_duration_sec }}s</div></div>
+  <div class="nv-kpi"><div class="nv-kpi-label">Total Runtime</div><div class="nv-kpi-value">{{ $t.human_duration }}</div></div>
 </div>
 
 <h2 class="nv-section-title">Latest Suite Results</h2>
@@ -45,7 +45,7 @@
       <tr>
         <th>Suite</th>
         <th>Status</th>
-        <th style="text-align: right;">Time</th>
+        <th style="text-align: right;">Runtime</th>
         <th>Summary</th>
       </tr>
     </thead>
@@ -53,8 +53,8 @@
       {{- range $t.suites -}}
       <tr>
         <td><code>{{ .suite_id }}</code></td>
-        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
-        <td style="text-align: right; white-space: nowrap;">{{ .duration_sec }}s</td>
+        <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span></td>
+        <td class="nv-mono-cell" style="text-align: right; white-space: nowrap;">{{ .human_duration }}</td>
         <td>{{ .summary }}</td>
       </tr>
       {{- end -}}
@@ -72,7 +72,7 @@
 {{- end -}}
 {{- $suiteCfg := dict "kind" "suite_bars" "labels" $sLabels "values" $sVals "statuses" $sSts -}}
 <div class="nv-chart-box">
-  <div class="nv-chart-title">Suite Execution Time (interactive)</div>
+  <div class="nv-chart-title">Suite Execution Runtime</div>
   <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-suites"></div>
   <script type="application/json" id="nv-chart-{{ $tid }}-suites">{{ $suiteCfg | jsonify | safeJS }}</script>
 </div>
@@ -80,7 +80,7 @@
 {{- with $t.clickbench -}}
 {{- $cbCfg := dict "kind" "clickbench_bar" "target_am" $t.table_am "reference_am" $t.reference_am "target_mb" .target_mb "ref_mb" .ref_mb -}}
 <div class="nv-chart-box">
-  <div class="nv-chart-title">ClickBench Storage Footprint ({{ .ratio }}x smaller vs {{ $t.reference_am }} · {{ .rows }} rows · {{ .queries_passed }}/{{ .queries_run }} queries)</div>
+  <div class="nv-chart-title">ClickBench Storage Footprint ({{ .ratio }}× smaller vs {{ $t.reference_am }} · {{ .rows }} rows · {{ .queries_passed }}/{{ .queries_run }} queries)</div>
   <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-cb"></div>
   <script type="application/json" id="nv-chart-{{ $tid }}-cb">{{ $cbCfg | jsonify | safeJS }}</script>
 </div>
@@ -106,7 +106,7 @@
 {{- with $t.soak_curve -}}
 {{- $skCfg := dict "kind" "soak_curve" "elapsed_sec" .elapsed_sec "rss_mb" .rss_mb "disk_mb" .disk_mb "ops" .ops -}}
 <div class="nv-chart-box">
-  <div class="nv-chart-title">Soak Endurance Telemetry (Memory, Storage &amp; Cumulative Ops)</div>
+  <div class="nv-chart-title">Soak Endurance Telemetry (Memory, Storage &amp; Cumulative Operations)</div>
   <div class="nv-echarts nv-echarts-tall" data-naati-chart="nv-chart-{{ $tid }}-soak"></div>
   <script type="application/json" id="nv-chart-{{ $tid }}-soak">{{ $skCfg | jsonify | safeJS }}</script>
 </div>
@@ -115,7 +115,7 @@
 {{- if gt (len $t.trend.labels) 1 -}}
 {{- $trCfg := dict "kind" "trend_line" "labels" $t.trend.labels "values" $t.trend.durations "statuses" $t.trend.statuses -}}
 <div class="nv-chart-box">
-  <div class="nv-chart-title">Duration &amp; Verdict Trend (Recent Runs)</div>
+  <div class="nv-chart-title">Runtime &amp; Verdict Trend (Recent Runs)</div>
   <div class="nv-echarts" data-naati-chart="nv-chart-{{ $tid }}-trend"></div>
   <script type="application/json" id="nv-chart-{{ $tid }}-trend">{{ $trCfg | jsonify | safeJS }}</script>
 </div>
@@ -138,7 +138,7 @@
         <td>
           <div class="nv-matrix-cells">
             {{- range .cells -}}
-            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .run_id }} ({{ .duration_sec }}s)">
+            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .run_id }} ({{ .human_duration }})">
               <span>{{ .status }}</span>
               <small>{{ .commit }}</small>
             </a>

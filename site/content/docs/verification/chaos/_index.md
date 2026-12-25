@@ -1,6 +1,6 @@
 ---
 title: "CHAOS \u2014 HA Chaos & Failover"
-linkTitle: "CHAOS \u00b7 PENDING"
+linkTitle: "06 \u00b7 HA Chaos"
 weight: 6
 ---
 

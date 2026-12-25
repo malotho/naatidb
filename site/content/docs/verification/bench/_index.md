@@ -1,6 +1,6 @@
 ---
-title: "BENCH \u2014 OLTP, OLAP & HTAP Benchmarks"
-linkTitle: "BENCH \u00b7 PENDING"
+title: "BENCH \u2014 OLTP, OLAP & HTAP Workloads"
+linkTitle: "03 \u00b7 Benchmarks"
 weight: 3
 ---
 

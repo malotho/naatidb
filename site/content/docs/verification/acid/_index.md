@@ -1,6 +1,6 @@
 ---
 title: "ACID \u2014 ACID, Isolation & Crash Safety"
-linkTitle: "ACID \u00b7 PASS"
+linkTitle: "02 \u00b7 ACID & Isolation"
 weight: 2
 ---
 

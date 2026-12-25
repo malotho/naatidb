@@ -17,16 +17,16 @@
 
 <div class="nv-banner nv-card-{{ $run.status }}">
   <div class="nv-banner-head">
-    <div>
-      <span class="nv-track-tag">{{ $t.short }}</span>
-      <strong style="margin-left: 0.45rem;">Run <code>{{ $run.run_id }}</code></strong>
+    <div class="nv-banner-title-group">
+      <span class="nv-track-tag">{{ $t.num }} · {{ $t.short }}</span>
+      <strong class="nv-banner-title">Run <code>{{ $run.run_id }}</code></strong>
     </div>
-    <span class="nv-pill nv-pill-{{ $run.status }}">{{ $run.status }}</span>
+    <span class="nv-pill nv-pill-{{ $run.status }}"><span class="nv-pill-dot"></span>{{ $run.status }}</span>
   </div>
   <div class="nv-meta-grid">
     <span><strong>Commit:</strong> <code>{{ $run.engine_commit }}</code></span>
     <span><strong>Engine:</strong> <code>{{ $run.table_am }}</code> vs <code>{{ $run.reference_am }}</code></span>
-    <span><strong>Duration:</strong> {{ $run.total_duration_sec }}s</span>
+    <span><strong>Duration:</strong> {{ $run.human_duration }}</span>
     <span><strong>Time:</strong> {{ $run.generated_at }}</span>
     <span><strong>Compatibility:</strong> {{ $run.pg_major }}</span>
   </div>
@@ -38,7 +38,7 @@
       <tr>
         <th>Suite</th>
         <th>Status</th>
-        <th style="text-align: right;">Time</th>
+        <th style="text-align: right;">Runtime</th>
         <th>Summary</th>
       </tr>
     </thead>
@@ -46,8 +46,8 @@
       {{- range $run.suites -}}
       <tr>
         <td><code>{{ .suite_id }}</code></td>
-        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
-        <td style="text-align: right; white-space: nowrap;">{{ .duration_sec }}s</td>
+        <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span></td>
+        <td class="nv-mono-cell" style="text-align: right; white-space: nowrap;">{{ .human_duration }}</td>
         <td>{{ .summary }}</td>
       </tr>
       {{- end -}}
@@ -55,5 +55,5 @@
   </table>
 </div>
 
-<p class="nv-note">Verified using the open-source <a href="https://github.com/malotho/pg-engine-verify">pg-engine-verify</a> harness.</p>
+<p class="nv-note">Verified using the open-source <a href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">pg-engine-verify</a> harness.</p>
 {{- end -}}

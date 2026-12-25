@@ -2,33 +2,38 @@
 {{- if not $data -}}
 <p class="nv-note">No verification data generated yet.</p>
 {{- else -}}
-<div class="nv-kpi-strip">
+<div class="nv-kpi-strip nv-kpi-strip-4">
   <div class="nv-kpi">
     <div class="nv-kpi-label">Public Tracks</div>
     <div class="nv-kpi-value">{{ $data.total_tracks }}</div>
+    <div class="nv-kpi-sub">{{ $data.total_suites_executed }} total suites</div>
   </div>
   <div class="nv-kpi">
     <div class="nv-kpi-label">Passing</div>
-    <div class="nv-kpi-value" style="color: var(--nv-pass-fg);">{{ $data.passing_tracks }}</div>
+    <div class="nv-kpi-value nv-fg-pass">{{ $data.passing_tracks }}</div>
+    <div class="nv-kpi-sub">Latest track verdict</div>
   </div>
   <div class="nv-kpi">
     <div class="nv-kpi-label">Failing</div>
-    <div class="nv-kpi-value" style="color: var(--nv-fail-fg);">{{ $data.failing_tracks }}</div>
+    <div class="nv-kpi-value {{ if gt $data.failing_tracks 0 }}nv-fg-fail{{ end }}">{{ $data.failing_tracks }}</div>
+    <div class="nv-kpi-sub">Needs attention</div>
   </div>
   <div class="nv-kpi">
     <div class="nv-kpi-label">Pending First Run</div>
     <div class="nv-kpi-value">{{ sub $data.total_tracks $data.active_tracks }}</div>
+    <div class="nv-kpi-sub">Unscheduled</div>
   </div>
 </div>
 
 <div class="nv-track-grid">
   {{- range $data.tracks -}}
   {{- $total := add (add .counts.PASS .counts.FAIL) (add .counts.WARN .counts.SKIP) -}}
+  {{- $executed := add (add .counts.PASS .counts.FAIL) .counts.WARN -}}
   <a class="nv-card nv-card-{{ .status }}" href="{{ .url }}">
     <div>
       <div class="nv-card-top">
-        <span class="nv-track-tag">{{ .short }}</span>
-        <span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span>
+        <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
+        <span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span>
       </div>
       <div class="nv-card-title">{{ .title }}</div>
       <div class="nv-card-headline">{{ .headline }}</div>
@@ -42,8 +47,8 @@
       {{- end -}}
     </div>
     <div class="nv-card-meta">
-      <span><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .total_duration_sec }}s{{ else }}{{ .cadence }}{{ end }}</span>
-      <span class="nv-card-cta">Open track →</span>
+      <span class="nv-mono-meta"><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .human_duration }} · {{ .counts.PASS }}/{{ $executed }} pass{{ else }}{{ .cadence }}{{ end }}</span>
+      <span class="nv-card-cta">Scorecard →</span>
     </div>
   </a>
   {{- end -}}
@@ -56,6 +61,7 @@
       <tr>
         <th>Track</th>
         <th>Latest</th>
+        <th>Duration</th>
         <th>Cadence / Lock</th>
         <th>Recent Runs (newest first)</th>
       </tr>
@@ -63,21 +69,30 @@
     <tbody>
       {{- range $data.tracks -}}
       <tr>
-        <td><a href="{{ .url }}"><strong>{{ .short }}</strong> — {{ .title }}</a></td>
-        <td><span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span></td>
-        <td>{{ .cadence }}<br><small style="color: var(--nv-subtle);">{{ .lock }}</small></td>
+        <td>
+          <a class="nv-matrix-track-link" href="{{ .url }}">
+            <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
+            <span class="nv-matrix-track-name">{{ .title }}</span>
+          </a>
+        </td>
+        <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span></td>
+        <td class="nv-mono-cell">{{ .human_duration }}</td>
+        <td>
+          <span class="nv-cadence-main">{{ .cadence }}</span>
+          <span class="nv-cadence-sub">{{ .lock }}</span>
+        </td>
         <td>
           {{- if .runs -}}
           <div class="nv-matrix-cells">
             {{- range .runs -}}
-            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .generated_at }} ({{ .total_duration_sec }}s)">
+            <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .generated_at }} ({{ .human_duration }})">
               <span>{{ .status }}</span>
               <small>{{ .engine_commit }}</small>
             </a>
             {{- end -}}
           </div>
           {{- else -}}
-          <span style="color: var(--nv-subtle);">Awaiting first run</span>
+          <span class="nv-subtle-txt">Awaiting first run</span>
           {{- end -}}
         </td>
       </tr>
@@ -97,9 +112,9 @@
   {{- end -}}
 {{- end -}}
 {{- if gt (len $activeLabels) 0 -}}
-{{- $chartCfg := dict "kind" "suite_bars" "labels" $activeLabels "values" $activeVals "statuses" $activeSts -}}
+{{- $chartCfg := dict "kind" "suite_bars" "log_scale" true "labels" $activeLabels "values" $activeVals "statuses" $activeSts -}}
 <div class="nv-chart-box">
-  <div class="nv-chart-title">Latest Track Execution Time (seconds)</div>
+  <div class="nv-chart-title">Latest Track Execution Window (log10 scale — hover for exact runtime)</div>
   <div class="nv-echarts" data-naati-chart="nv-overview-durations"></div>
   <script type="application/json" id="nv-overview-durations">{{ $chartCfg | jsonify | safeJS }}</script>
 </div>

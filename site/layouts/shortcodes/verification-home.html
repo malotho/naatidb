@@ -1,0 +1,184 @@
+{{- $data := site.Data.verification -}}
+{{- if not $data -}}
+<p class="nv-note">No verification data generated yet.</p>
+{{- else -}}
+{{- $allGreen := eq (int $data.failing_tracks) 0 -}}
+<div class="nv-home-shell">
+  <section class="nv-hero">
+    <div class="nv-eyebrow-row">
+      <a class="nv-status-eyebrow {{ if $allGreen }}nv-eyebrow-ok{{ else }}nv-eyebrow-attn{{ end }}" href="{{ "docs/verification/" | relURL }}">
+        <span class="nv-pulse-dot"></span>
+        <span>{{ $data.passing_tracks }} / {{ $data.total_tracks }} PUBLIC TRACKS PASSING · POWERED BY PG-ENGINE-VERIFY</span>
+      </a>
+    </div>
+
+    <h1 class="nv-hero-title">
+      PostgreSQL 18, <span class="nv-hero-accent">Continuously Verified.</span>
+    </h1>
+
+    <p class="nv-hero-subtitle">
+      Columnar-native <code>USING naati</code> storage tested continuously against standard PostgreSQL <code>heap</code> across differential SQL parity, Hermitage &amp; Jepsen/Elle serializability, SQLancer logic fuzzing, 6-hour endurance soaks, and live HA failover.
+    </p>
+
+    <div class="nv-hero-actions">
+      <a class="nv-btn nv-btn-primary" href="{{ "docs/verification/" | relURL }}">
+        Explore All 6 Track Scorecards →
+      </a>
+      <a class="nv-btn nv-btn-secondary" href="https://kosinatti.com/benchmarks" target="_blank" rel="noopener">
+        100M ClickBench Standings ↗
+      </a>
+      <a class="nv-btn nv-btn-ghost" href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">
+        pg-engine-verify Harness ↗
+      </a>
+    </div>
+  </section>
+
+  <section class="nv-kpi-strip nv-kpi-strip-4" aria-label="Verification telemetry summary">
+    <div class="nv-kpi">
+      <div class="nv-kpi-label">Public Track Health</div>
+      <div class="nv-kpi-value {{ if $allGreen }}nv-fg-pass{{ end }}">{{ $data.passing_tracks }} / {{ $data.total_tracks }} Passing</div>
+      <div class="nv-kpi-sub">{{ $data.total_suites_executed }} automated suites across 6 tracks</div>
+    </div>
+    <div class="nv-kpi">
+      <div class="nv-kpi-label">Endurance Soak</div>
+      <div class="nv-kpi-value">{{ $data.total_soak_ops }} Ops</div>
+      <div class="nv-kpi-sub">3h mixed OLTP/OLAP + 3h TPC-C · 0 errors</div>
+    </div>
+    <div class="nv-kpi">
+      <div class="nv-kpi-label">Isolation &amp; HA Chaos</div>
+      <div class="nv-kpi-value">{{ $data.total_elle_txs }} Elle Txs</div>
+      <div class="nv-kpi-sub">Hermitage 24/24 · live failover · 0 anomalies</div>
+    </div>
+    <div class="nv-kpi">
+      <div class="nv-kpi-label">Logic &amp; AST Fuzzing</div>
+      <div class="nv-kpi-value">{{ $data.total_fuzz_queries }} Checks</div>
+      <div class="nv-kpi-sub">TLP · NoREC · Java SQLancer · SQLsmith</div>
+    </div>
+  </section>
+
+  <section class="nv-home-section">
+    <div class="nv-section-head">
+      <div>
+        <h2 class="nv-section-title nv-no-margin">Live Verification Scorecards</h2>
+        <p class="nv-section-sub">Each track executes independently under an isolated target lock and publishes sanitized artifacts automatically.</p>
+      </div>
+      <a class="nv-section-link" href="{{ "docs/verification/" | relURL }}">Full dashboard &amp; charts →</a>
+    </div>
+
+    <div class="nv-track-grid">
+      {{- range $data.tracks -}}
+      {{- $total := add (add .counts.PASS .counts.FAIL) (add .counts.WARN .counts.SKIP) -}}
+      {{- $executed := add (add .counts.PASS .counts.FAIL) .counts.WARN -}}
+      <a class="nv-card nv-card-{{ .status }}" href="{{ .url }}">
+        <div>
+          <div class="nv-card-top">
+            <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
+            <span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span>
+          </div>
+          <div class="nv-card-title">{{ .title }}</div>
+          <div class="nv-card-headline">{{ .headline }}</div>
+          {{- if gt $total 0 -}}
+          <div class="nv-bar" title="{{ .counts.PASS }} pass / {{ .counts.FAIL }} fail / {{ .counts.WARN }} warn / {{ .counts.SKIP }} skip">
+            {{- if gt .counts.PASS 0 -}}<div class="nv-bar-pass" style="width: {{ div (mul .counts.PASS 100.0) $total }}%"></div>{{- end -}}
+            {{- if gt .counts.FAIL 0 -}}<div class="nv-bar-fail" style="width: {{ div (mul .counts.FAIL 100.0) $total }}%"></div>{{- end -}}
+            {{- if gt .counts.WARN 0 -}}<div class="nv-bar-warn" style="width: {{ div (mul .counts.WARN 100.0) $total }}%"></div>{{- end -}}
+            {{- if gt .counts.SKIP 0 -}}<div class="nv-bar-skip" style="width: {{ div (mul .counts.SKIP 100.0) $total }}%"></div>{{- end -}}
+          </div>
+          {{- end -}}
+        </div>
+        <div class="nv-card-meta">
+          <span class="nv-mono-meta">
+            <code>{{ .engine_commit }}</code>
+            {{- if .has_results }} · {{ .human_duration }} · {{ .counts.PASS }}/{{ $executed }} pass{{- else }} · {{ .cadence }}{{- end -}}
+          </span>
+          <span class="nv-card-cta">Scorecard →</span>
+        </div>
+      </a>
+      {{- end -}}
+    </div>
+  </section>
+
+  <section class="nv-home-section">
+    <div class="nv-section-head">
+      <div>
+        <h2 class="nv-section-title nv-no-margin">Buildfarm Commit Matrix</h2>
+        <p class="nv-section-sub">Recent runs per track (newest first). Historical runs and past regressions remain permanently browsable.</p>
+      </div>
+    </div>
+
+    <div class="nv-matrix-wrap">
+      <table class="nv-matrix">
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Latest</th>
+            <th>Duration</th>
+            <th>Cadence &amp; Isolation</th>
+            <th>Recent Runs (newest first)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $data.tracks -}}
+          <tr>
+            <td>
+              <a class="nv-matrix-track-link" href="{{ .url }}">
+                <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
+                <span class="nv-matrix-track-name">{{ .title }}</span>
+              </a>
+            </td>
+            <td><span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span></td>
+            <td class="nv-mono-cell">{{ .human_duration }}</td>
+            <td>
+              <span class="nv-cadence-main">{{ .cadence }}</span>
+              <span class="nv-cadence-sub">{{ .lock }}</span>
+            </td>
+            <td>
+              {{- if .runs -}}
+              <div class="nv-matrix-cells">
+                {{- range .runs -}}
+                <a class="nv-cell-chip nv-pill-{{ .status }}" href="{{ .url }}" title="{{ .generated_at }} ({{ .human_duration }})">
+                  <span>{{ .status }}</span>
+                  <small>{{ .engine_commit }}</small>
+                </a>
+                {{- end -}}
+              </div>
+              {{- else -}}
+              <span class="nv-subtle-txt">Awaiting first run</span>
+              {{- end -}}
+            </td>
+          </tr>
+          {{- end -}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nv-home-section">
+    <div class="nv-pillars-grid">
+      <div class="nv-pillar-card">
+        <div class="nv-pillar-tag">01 / DIFFERENTIAL ORACLE</div>
+        <h3 class="nv-pillar-title">Exact <code>naati == heap</code> Parity</h3>
+        <p class="nv-pillar-body">
+          SQLLogicTest, TPC-H, TPC-DS, 40-query Join Order Benchmark, 43-query ClickBench, and <code>pg_dump</code>/<code>pg_restore</code> SHA-256 digests are checked row-for-row against standard PostgreSQL <code>heap</code> and vector-off execution paths.
+        </p>
+      </div>
+      <div class="nv-pillar-card">
+        <div class="nv-pillar-tag">02 / FORMAL SERIALIZABILITY</div>
+        <h3 class="nv-pillar-title">Hermitage &amp; Jepsen / Elle Under Chaos</h3>
+        <p class="nv-pillar-body">
+          Every commit verifies all 24 Hermitage isolation anomaly checks plus official <code>jepsen-io/elle</code> transaction dependency graphs — including live network delays, replica kills, and primary failovers.
+        </p>
+      </div>
+      <div class="nv-pillar-card">
+        <div class="nv-pillar-tag">03 / REPRODUCIBLE &amp; OPEN</div>
+        <h3 class="nv-pillar-title">External Load &amp; Zero Cherry-Picking</h3>
+        <p class="nv-pillar-body">
+          All drivers execute from an external client host over TLS using the open-source <a href="https://github.com/malotho/pg-engine-verify" target="_blank" rel="noopener">pg-engine-verify</a> harness. Every run — pass or fail — is archived in the commit matrix above.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <p class="nv-note">Last verification build: <code>{{ $data.updated_at }}</code></p>
+</div>
+{{- end -}}

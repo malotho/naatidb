@@ -27,7 +27,9 @@ import svg_charts
 PUBLIC_TRACKS = [
     {
         "id": "sql",
+        "num": "01",
         "short": "SQL",
+        "sidebar_title": "01 · SQL Correctness",
         "title": "SQL Correctness & Drivers",
         "description": "SQLLogicTest differential parity (naati vs heap), pg_regress, SQLsmith AST fuzzing, psycopg3, SQLAlchemy 2, Go pgx/v5, and pg_dump/pg_restore SHA-256.",
         "cadence": "Every commit / on demand",
@@ -37,7 +39,9 @@ PUBLIC_TRACKS = [
     },
     {
         "id": "acid",
+        "num": "02",
         "short": "ACID",
+        "sidebar_title": "02 · ACID & Isolation",
         "title": "ACID, Isolation & Crash Safety",
         "description": "Hermitage isolation matrix, Jepsen/elle-cli SERIALIZABLE transaction graph checking, and isolated SIGKILL crash recovery.",
         "cadence": "Every commit / daily",
@@ -47,9 +51,11 @@ PUBLIC_TRACKS = [
     },
     {
         "id": "bench",
+        "num": "03",
         "short": "BENCH",
-        "title": "OLTP, OLAP & HTAP Benchmarks",
-        "description": "TPC-C, pgbench, YCSB/sysbench, TPC-H, TPC-DS, Join Order Benchmark, 43-query ClickBench, and HTAP comparisons.",
+        "sidebar_title": "03 · Benchmarks",
+        "title": "OLTP, OLAP & HTAP Workloads",
+        "description": "TPC-C, pgbench, YCSB/sysbench, TPC-H, TPC-DS, Join Order Benchmark, 43-query ClickBench, and mixed HTAP isolation.",
         "cadence": "Nightly",
         "lock": "Exclusive quiet window",
         "suites_label": "09–16",
@@ -57,7 +63,9 @@ PUBLIC_TRACKS = [
     },
     {
         "id": "fuzz",
+        "num": "04",
         "short": "FUZZ",
+        "sidebar_title": "04 · SQLancer Fuzz",
         "title": "SQLancer Logic Fuzzing",
         "description": "Automated TLP/NoREC differential logic oracles plus upstream Java SQLancer query partitioning against USING naati.",
         "cadence": "Nightly / X-hour",
@@ -67,9 +75,11 @@ PUBLIC_TRACKS = [
     },
     {
         "id": "soak",
+        "num": "05",
         "short": "SOAK",
-        "title": "Endurance Soak",
-        "description": "Sustained connection-storm resilience, memory/disk soak curves, CMU BenchBase OLTP, and HammerDB TPROC-C.",
+        "sidebar_title": "05 · Endurance Soak",
+        "title": "Endurance Soak & Burst Ops",
+        "description": "80-worker connection-storm resilience, online DDL under writes, memory/disk soak curves, CMU BenchBase TPC-C, and HammerDB.",
         "cadence": "Release / X-hour",
         "lock": "Exclusive endurance window",
         "suites_label": "17, 18, 19, 20",
@@ -77,7 +87,9 @@ PUBLIC_TRACKS = [
     },
     {
         "id": "chaos",
+        "num": "06",
         "short": "CHAOS",
+        "sidebar_title": "06 · HA Chaos",
         "title": "HA Chaos & Failover",
         "description": "Live network delays, replica kills, and primary failovers verified continuously by official jepsen-io/elle.",
         "cadence": "Nightly",
@@ -124,6 +136,21 @@ def _clean_text(val: object, max_len: int = 240) -> str:
     return s
 
 
+def _format_duration(seconds: object) -> str:
+    s = max(0.0, _safe_float(seconds, 0.0))
+    if s <= 0.0:
+        return "0s"
+    if s < 60.0:
+        return f"{s:.1f}s"
+    total = int(round(s))
+    if total < 3600:
+        m, rem = divmod(total, 60)
+        return f"{m}m {rem:02d}s"
+    h, rem = divmod(total, 3600)
+    m = rem // 60
+    return f"{h}h {m:02d}m"
+
+
 def _run_sort_key(run_id: str):
     m = re.match(r"^(\d+)", run_id)
     return (1, int(m.group(1)), run_id) if m else (0, 0, run_id)
@@ -162,49 +189,95 @@ def _headline_metric(tid: str, summary: Optional[dict]) -> str:
     if tid == "sql":
         slt = by_id.get("01_sqllogictest", {})
         sm = by_id.get("04_sqlsmith_fuzz", {})
+        drv = by_id.get("08_drivers_orm_compat", {})
         q = _safe_int(slt.get("queries"))
         ast_q = _safe_int(sm.get("queries_executed"))
         crashes = _safe_int(sm.get("crashes_or_internal_errors"))
-        if q or ast_q:
-            return f"{q} logic queries · {ast_q} AST fuzz ({crashes} crashes)"
+        parts = []
+        if q:
+            parts.append(f"{q} SQLLogicTest")
+        if ast_q:
+            parts.append(f"{ast_q} AST fuzz ({crashes} crashes)")
+        if drv:
+            parts.append("psycopg3 · SQLAlchemy · pgx")
+        if parts:
+            return " · ".join(parts)
     elif tid in ("acid", "chaos"):
         herm = by_id.get("05_hermitage_isolation", {})
         elle = by_id.get("06_elle_acid_verifier", {})
         parts = []
-        if herm:
+        if herm and _safe_int(herm.get("total_checks")) > 0:
             parts.append(f"Hermitage {_safe_int(herm.get('passed'))}/{_safe_int(herm.get('total_checks'))}")
         if elle:
-            txs = _safe_int(elle.get("elle_committed_txs"))
+            txs = max(_safe_int(elle.get("elle_committed_txs")), _safe_int(elle.get("elle_cli_ok_txs")))
+            faults = _safe_int(elle.get("chaos_events"))
             anom = _safe_int(elle.get("anomalies", 0))
-            parts.append(f"Elle {txs} txs ({anom} anomalies)")
+            if txs > 0:
+                parts.append(f"Elle {txs:,} txs")
+            if faults > 0:
+                parts.append(f"{faults} fault rounds")
+            parts.append(f"{anom} anomalies")
         if parts:
             return " · ".join(parts)
     elif tid == "bench":
         cb = by_id.get("15_clickbench", {})
         pgb = by_id.get("10_pgbench_postgresbench", {})
+        tpch = by_id.get("12_tpch_analytics", {})
+        tpcds = by_id.get("13_tpcds_analytics", {})
+        job = by_id.get("14_job_imdb", {})
         parts = []
         t_b = _safe_float(cb.get("target_disk_bytes"))
         r_b = _safe_float(cb.get("ref_disk_bytes"))
         if t_b > 0 and r_b > 0:
-            parts.append(f"ClickBench {r_b / t_b:.2f}x smaller")
-        if _safe_float(pgb.get("rw_tps")) > 0:
-            parts.append(f"pgbench {_safe_float(pgb.get('rw_tps')):,.0f} RW TPS")
+            parts.append(f"ClickBench {r_b / t_b:.2f}× smaller")
+        olap_pass = (
+            _safe_int(tpch.get("queries_passed"))
+            + _safe_int(tpcds.get("queries_passed"))
+            + _safe_int(job.get("queries_passed"))
+            + _safe_int(cb.get("queries_passed"))
+        )
+        olap_run = (
+            _safe_int(tpch.get("queries_run"))
+            + _safe_int(tpcds.get("queries_run"))
+            + _safe_int(job.get("queries_run"))
+            + _safe_int(cb.get("queries_run"))
+        )
+        if olap_run > 0:
+            parts.append(f"{olap_pass}/{olap_run} analytical parity")
+        elif _safe_float(pgb.get("ro_prepared_tps")) > 0:
+            parts.append(f"pgbench {_safe_float(pgb.get('ro_prepared_tps')):,.0f} RO TPS")
         if parts:
             return " · ".join(parts)
     elif tid == "fuzz":
         sq = by_id.get("03_sqlancer_fuzz", {})
         if sq:
-            it = _safe_int(sq.get("iterations"))
+            oracle_checks = (
+                _safe_int(sq.get("tlp_checks"))
+                + _safe_int(sq.get("norec_checks"))
+                + _safe_int(sq.get("diff_am_checks"))
+                + _safe_int(sq.get("alt_guc_checks"))
+            )
+            if oracle_checks <= 0:
+                oracle_checks = _safe_int(sq.get("iterations"))
             jq = _safe_int(sq.get("java_sqlancer_queries"))
-            return f"{it} oracle iters · {jq:,} Java SQLancer queries" if jq else f"{it} oracle iterations"
+            bugs = _safe_int(sq.get("failures", 0))
+            if jq:
+                return f"{oracle_checks:,} differential checks · {jq:,} SQLancer queries ({bugs} bugs)"
+            return f"{oracle_checks:,} oracle checks ({bugs} bugs)"
     elif tid == "soak":
         sk = by_id.get("18_soak", {})
         bb = by_id.get("19_benchbase", {})
         parts = []
-        if _safe_float(sk.get("tps")) > 0:
-            parts.append(f"Soak {_safe_float(sk.get('tps')):.1f} TPS")
+        total_ops = _safe_int(sk.get("total_ops"))
+        avg_tps = _safe_float(sk.get("avg_tps")) or _safe_float(sk.get("tps"))
+        errs = _safe_int(sk.get("errors", 0))
+        if total_ops > 0:
+            parts.append(f"{total_ops:,} soak ops ({avg_tps:.1f} TPS, {errs} errs)")
+        elif avg_tps > 0:
+            parts.append(f"Soak {avg_tps:.1f} TPS")
         if _safe_float(bb.get("goodput_rps")) > 0:
-            parts.append(f"BenchBase {_safe_float(bb.get('goodput_rps')):.1f} req/s")
+            bm = str(bb.get("benchmark") or "tpcc").upper()
+            parts.append(f"BenchBase {bm} {_safe_float(bb.get('goodput_rps')):.1f} req/s")
         if parts:
             return " · ".join(parts)
 
@@ -253,8 +326,11 @@ def _extract_oltp_bars(summary: dict) -> List[dict]:
                 bars.append({"label": "YCSB A", "value": round(_safe_float(m["ycsb_A_ops_s"]), 1), "unit": "ops/s"})
             if _safe_float(m.get("ycsb_C_ops_s")) > 0:
                 bars.append({"label": "YCSB C", "value": round(_safe_float(m["ycsb_C_ops_s"]), 1), "unit": "ops/s"})
+        elif sid == "18_soak" and (_safe_float(m.get("avg_tps")) > 0 or _safe_float(m.get("tps")) > 0):
+            tps_v = _safe_float(m.get("avg_tps")) or _safe_float(m.get("tps"))
+            bars.append({"label": "Soak Mixed Workload", "value": round(tps_v, 1), "unit": "TPS"})
         elif sid == "19_benchbase" and _safe_float(m.get("goodput_rps")) > 0:
-            bars.append({"label": f"BenchBase {_clean_text(m.get('benchmark', ''), 20)}", "value": round(_safe_float(m["goodput_rps"]), 1), "unit": "req/s"})
+            bars.append({"label": f"BenchBase {_clean_text(m.get('benchmark', ''), 20).upper()}", "value": round(_safe_float(m["goodput_rps"]), 1), "unit": "req/s"})
         elif sid == "20_hammerdb" and _safe_float(m.get("nopm")) > 0:
             bars.append({"label": "HammerDB", "value": round(_safe_float(m["nopm"]), 1), "unit": "NOPM"})
     return bars
@@ -272,11 +348,13 @@ def _normalize_suite(sr: dict) -> dict:
             clean_metrics[str(k)] = round(v, 3)
         else:
             clean_metrics[str(k)] = v
+    dur = round(max(0.0, _safe_float(sr.get("duration_sec"))), 2)
     return {
         "suite_id": _clean_text(sr.get("suite_id", "unknown"), 80),
         "layer": _clean_text(sr.get("layer", "Verification"), 80),
         "status": _clean_text(sr.get("status", "FAIL"), 16).upper(),
-        "duration_sec": round(max(0.0, _safe_float(sr.get("duration_sec"))), 2),
+        "duration_sec": dur,
+        "human_duration": _format_duration(dur),
         "summary": _clean_text(sr.get("summary", ""), 260),
         "metrics": clean_metrics,
     }
@@ -310,6 +388,11 @@ def main() -> int:
     track_map: Dict[str, dict] = {}
     all_runs_for_matrix: List[str] = []
 
+    total_elle_txs = 0
+    total_fuzz_queries = 0
+    total_soak_ops = 0
+    total_suites_executed = 0
+
     with tempfile.TemporaryDirectory(prefix="naatidb_charts_") as tmp_work:
         for meta in PUBLIC_TRACKS:
             tid = meta["id"]
@@ -332,6 +415,7 @@ def main() -> int:
             if latest_sum:
                 counts = latest_sum.get("counts") or {}
                 suites_norm = [_normalize_suite(s) for s in (latest_sum.get("suites") or [])]
+                dur_total = round(max(0.0, _safe_float(latest_sum.get("total_duration_sec"))), 2)
                 t_entry["status"] = _clean_text(latest_sum.get("overall_status", "FAIL"), 16).upper()
                 t_entry["counts"] = {
                     "PASS": _safe_int(counts.get("PASS")),
@@ -339,10 +423,13 @@ def main() -> int:
                     "WARN": _safe_int(counts.get("WARN")),
                     "SKIP": _safe_int(counts.get("SKIP")),
                 }
+                t_entry["total_suites"] = len(suites_norm)
+                total_suites_executed += len(suites_norm)
                 t_entry["engine_commit"] = _clean_text(latest_sum.get("engine_commit") or "-", 32)
                 t_entry["generated_at"] = _format_ts(latest_sum.get("generated_at", ""))
                 t_entry["short_ts"] = _short_ts(latest_sum.get("generated_at", ""))
-                t_entry["total_duration_sec"] = round(max(0.0, _safe_float(latest_sum.get("total_duration_sec"))), 2)
+                t_entry["total_duration_sec"] = dur_total
+                t_entry["human_duration"] = _format_duration(dur_total)
                 t_entry["pg_major"] = _normalize_pg_major(latest_sum.get("server_version"))
                 t_entry["table_am"] = _clean_text(latest_sum.get("table_am") or "naati", 32)
                 t_entry["reference_am"] = _clean_text(latest_sum.get("reference_am") or "heap", 32)
@@ -350,6 +437,26 @@ def main() -> int:
                 t_entry["suites"] = suites_norm
                 t_entry["soak_curve"] = _load_soak_csv(os.path.join(latest_dir, "artifacts", "soak_telemetry.csv"))
                 t_entry["oltp_bars"] = _extract_oltp_bars(latest_sum)
+
+                for s in suites_norm:
+                    sm = s["metrics"]
+                    if s["suite_id"] == "06_elle_acid_verifier":
+                        total_elle_txs += max(
+                            _safe_int(sm.get("elle_committed_txs")),
+                            _safe_int(sm.get("elle_cli_ok_txs")),
+                        )
+                    elif s["suite_id"] == "03_sqlancer_fuzz":
+                        total_fuzz_queries += (
+                            _safe_int(sm.get("java_sqlancer_queries"))
+                            + _safe_int(sm.get("tlp_checks"))
+                            + _safe_int(sm.get("norec_checks"))
+                            + _safe_int(sm.get("diff_am_checks"))
+                            + _safe_int(sm.get("alt_guc_checks"))
+                        )
+                    elif s["suite_id"] == "04_sqlsmith_fuzz":
+                        total_fuzz_queries += _safe_int(sm.get("queries_executed"))
+                    elif s["suite_id"] == "18_soak":
+                        total_soak_ops += _safe_int(sm.get("total_ops"))
 
                 cb = next((s for s in suites_norm if s["suite_id"] == "15_clickbench"), None)
                 if cb:
@@ -378,10 +485,12 @@ def main() -> int:
             else:
                 t_entry["status"] = "PENDING"
                 t_entry["counts"] = {"PASS": 0, "FAIL": 0, "WARN": 0, "SKIP": 0}
+                t_entry["total_suites"] = 0
                 t_entry["engine_commit"] = "—"
                 t_entry["generated_at"] = "Awaiting first CI run"
                 t_entry["short_ts"] = "—"
                 t_entry["total_duration_sec"] = 0.0
+                t_entry["human_duration"] = "—"
                 t_entry["suites"] = []
 
             # Collect archived runs (up to last 10)
@@ -398,6 +507,7 @@ def main() -> int:
                         continue
                     rc = rs.get("counts") or {}
                     r_suites = [_normalize_suite(s) for s in (rs.get("suites") or [])]
+                    r_dur = round(max(0.0, _safe_float(rs.get("total_duration_sec"))), 2)
                     r_obj = {
                         "run_id": rid,
                         "track": tid,
@@ -406,7 +516,8 @@ def main() -> int:
                         "engine_commit": _clean_text(rs.get("engine_commit") or "-", 32),
                         "generated_at": _format_ts(rs.get("generated_at", "")),
                         "short_ts": _short_ts(rs.get("generated_at", "")),
-                        "total_duration_sec": round(max(0.0, _safe_float(rs.get("total_duration_sec"))), 2),
+                        "total_duration_sec": r_dur,
+                        "human_duration": _format_duration(r_dur),
                         "table_am": _clean_text(rs.get("table_am") or "naati", 32),
                         "reference_am": _clean_text(rs.get("reference_am") or "heap", 32),
                         "pg_major": _normalize_pg_major(rs.get("server_version")),
@@ -441,11 +552,13 @@ def main() -> int:
                     cells = []
                     for r_obj in t_entry["runs"]:
                         match = next((s for s in r_obj["suites"] if s["suite_id"] == sid), None)
+                        c_dur = match["duration_sec"] if match else 0.0
                         cells.append({
                             "run_id": r_obj["run_id"],
                             "commit": r_obj["engine_commit"],
                             "status": match["status"] if match else "SKIP",
-                            "duration_sec": match["duration_sec"] if match else 0.0,
+                            "duration_sec": c_dur,
+                            "human_duration": _format_duration(c_dur),
                             "url": r_obj["url"],
                         })
                     t_entry["suite_matrix"].append({"suite_id": sid, "cells": cells})
@@ -464,6 +577,10 @@ def main() -> int:
         "active_tracks": active_tracks,
         "passing_tracks": passing_tracks,
         "failing_tracks": failing_tracks,
+        "total_suites_executed": total_suites_executed,
+        "total_elle_txs": f"{total_elle_txs:,}" if total_elle_txs else "0",
+        "total_fuzz_queries": f"{total_fuzz_queries:,}" if total_fuzz_queries else "0",
+        "total_soak_ops": f"{total_soak_ops:,}" if total_soak_ops else "0",
         "tracks": tracks_data,
         "by_id": track_map,
     }
@@ -481,7 +598,7 @@ def main() -> int:
                 "  open: true",
                 "---",
                 "",
-                "NaatiDB runs **6 independent public verification tracks** powered by open-source [`malotho/pg-engine-verify`](https://github.com/malotho/pg-engine-verify). Each track runs, passes or fails, and reports on its own card so you can immediately see what is healthy and what needs attention.",
+                "NaatiDB runs **6 independent public verification tracks** powered by open-source [`malotho/pg-engine-verify`](https://github.com/malotho/pg-engine-verify). Every track executes in isolation against `USING naati` with differential checks against standard PostgreSQL `heap`.",
                 "",
                 "{{< verification-overview >}}",
                 "",
@@ -498,7 +615,7 @@ def main() -> int:
                 "\n".join([
                     "---",
                     f'title: {json.dumps(safe_title)}',
-                    f'linkTitle: {json.dumps(t["short"] + " · " + t["status"])}',
+                    f'linkTitle: {json.dumps(t["sidebar_title"])}',
                     f'weight: {t["weight"]}',
                     "---",
                     "",
@@ -509,6 +626,19 @@ def main() -> int:
         if t["runs"]:
             runs_page_dir = os.path.join(t_page_dir, "runs")
             os.makedirs(runs_page_dir, exist_ok=True)
+            with open(os.path.join(runs_page_dir, "_index.md"), "w", encoding="utf-8") as f:
+                f.write(
+                    "\n".join([
+                        "---",
+                        f'title: {json.dumps(t["short"] + " Archived Runs")}',
+                        "sidebar:",
+                        "  exclude: true",
+                        "---",
+                        "",
+                        f'{{{{< track-detail id="{tid}" >}}}}',
+                        "",
+                    ])
+                )
             for r_obj in t["runs"]:
                 rid = r_obj["run_id"]
                 rdir = os.path.join(runs_page_dir, rid)
@@ -535,10 +665,10 @@ def main() -> int:
         "weight: 3",
         "---",
         "",
-        "Every benchmark published here follows strict apples-to-apples principles (matching `malotho.github.io/naati`):",
+        "Every verification benchmark published here follows strict apples-to-apples rules — and complements the full 100M-row ClickBench standings published on **[kosinatti.com/benchmarks](https://kosinatti.com/benchmarks)**:",
         "",
         "- **Quiet exclusive target lock:** Benchmarks never run concurrently with SQLancer fuzzers, endurance soaks, or fault-injection tests.",
-        "- **External load generation:** All drivers run from an external client host over encrypted connections, keeping load-generator CPU and memory off the database.",
+        "- **External load generation:** All drivers run from an external client host over encrypted TLS connections, keeping load-generator CPU and memory off the database.",
         "- **Full commit disclosure:** Every scorecard records the exact commit SHA and compares `USING naati` directly against standard `heap`.",
         "- **Honest reporting:** Regressions, ties, failures, and `heap` parity checks are published automatically without cherry-picking.",
         "",
@@ -556,11 +686,11 @@ def main() -> int:
         "weight: 4",
         "---",
         "",
-        "Short unit tests rarely catch slow memory leaks, stale compaction state, or distributed write skew under failover. Each stress track is reported independently below:",
+        "Short unit tests rarely catch slow memory leaks, stale compaction state, or distributed write skew under failover. Each stress track runs independently and publishes its full telemetry curve and verdict below:",
         "",
         '{{< verification-subset ids="soak,chaos,fuzz" >}}',
         "",
-        "Open any track card above to view its full suite scorecard, trend chart, and run history.",
+        "Select any track card above to inspect its suite-by-suite scorecard, endurance telemetry chart, and 10-run commit matrix.",
         "",
     ]
     os.makedirs(os.path.join(docs_content_root, "soak-and-chaos"), exist_ok=True)

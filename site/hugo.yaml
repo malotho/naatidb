@@ -18,36 +18,36 @@ markup:
 
 menu:
   main:
-    - name: Docs
-      pageRef: /docs
-      weight: 1
     - name: Verification
       pageRef: /docs/verification
-      weight: 2
-    - name: Benchmarks
+      weight: 1
+    - name: Workloads
       pageRef: /docs/benchmarks
-      weight: 3
+      weight: 2
     - name: Soak & Chaos
       pageRef: /docs/soak-and-chaos
-      weight: 4
+      weight: 3
     - name: PG Compat
       pageRef: /docs/compatibility
+      weight: 4
+    - name: 100M Standings ↗
+      url: "https://kosinatti.com/benchmarks"
       weight: 5
-    - name: Search
+    - name: kosinatti.com ↗
+      url: "https://kosinatti.com/"
       weight: 6
+    - name: Search
+      weight: 7
       params:
         type: search
-    - name: pg-engine-verify ↗
-      url: "https://github.com/malotho/pg-engine-verify"
-      weight: 7
     - name: GitHub
       weight: 8
-      url: "https://github.com/malotho/naatidb"
+      url: "https://github.com/malotho/pg-engine-verify"
       params:
         icon: github
 
 params:
-  description: "PostgreSQL 18 columnar-native storage engine — clear per-track verification status, buildfarm matrix, benchmarks, and trend charts."
+  description: "NaatiDB continuous verification hub — PostgreSQL 18 USING naati differential parity, Hermitage & Jepsen/Elle isolation, SQLancer fuzzing, 6-hour endurance soak, and HA failover scorecards."
 
   theme:
     default: dark
@@ -55,14 +55,22 @@ params:
 
   navbar:
     displayTitle: true
+    displayLogo: true
+    width: wide
+    logo:
+      path: images/logo-light.svg
+      dark: images/logo-dark.svg
+      width: 26
+      height: 26
 
   page:
     width: wide
 
   footer:
-    displayCopyright: true
+    width: wide
+    displayCopyright: false
     displayPoweredBy: false
 
   editURL:
-    enable: true
+    enable: false
     base: "https://github.com/malotho/naatidb/edit/main/site/content"

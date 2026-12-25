@@ -7,11 +7,12 @@
     {{- $tid := trim . " " -}}
     {{- with index $data.by_id $tid -}}
     {{- $total := add (add .counts.PASS .counts.FAIL) (add .counts.WARN .counts.SKIP) -}}
+    {{- $executed := add (add .counts.PASS .counts.FAIL) .counts.WARN -}}
     <a class="nv-card nv-card-{{ .status }}" href="{{ .url }}">
       <div>
         <div class="nv-card-top">
-          <span class="nv-track-tag">{{ .short }}</span>
-          <span class="nv-pill nv-pill-{{ .status }}">{{ .status }}</span>
+          <span class="nv-track-tag">{{ .num }} · {{ .short }}</span>
+          <span class="nv-pill nv-pill-{{ .status }}"><span class="nv-pill-dot"></span>{{ .status }}</span>
         </div>
         <div class="nv-card-title">{{ .title }}</div>
         <div class="nv-card-headline">{{ .headline }}</div>
@@ -25,8 +26,8 @@
         {{- end -}}
       </div>
       <div class="nv-card-meta">
-        <span><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .total_duration_sec }}s{{ else }}{{ .cadence }}{{ end }}</span>
-        <span class="nv-card-cta">Open track →</span>
+        <span class="nv-mono-meta"><code>{{ .engine_commit }}</code> · {{ if .has_results }}{{ .human_duration }} · {{ .counts.PASS }}/{{ $executed }} pass{{ else }}{{ .cadence }}{{ end }}</span>
+        <span class="nv-card-cta">Scorecard →</span>
       </div>
     </a>
     {{- end -}}

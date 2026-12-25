@@ -1,6 +1,6 @@
 ---
-title: "SOAK \u2014 Endurance Soak"
-linkTitle: "SOAK \u00b7 PENDING"
+title: "SOAK \u2014 Endurance Soak & Burst Ops"
+linkTitle: "05 \u00b7 Endurance Soak"
 weight: 5
 ---
 

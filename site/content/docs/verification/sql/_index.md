@@ -1,6 +1,6 @@
 ---
 title: "SQL \u2014 SQL Correctness & Drivers"
-linkTitle: "SQL \u00b7 PASS"
+linkTitle: "01 \u00b7 SQL Correctness"
 weight: 1
 ---
 

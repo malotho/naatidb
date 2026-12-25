@@ -7,3 +7,4 @@ _new_history/
 .DS_Store
 __pycache__/
 *.pyc
+site/.hugo_build.lock

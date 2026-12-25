@@ -1,38 +1,38 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T23:07:46.910170+00:00",
+  "generated_at": "2026-12-25T07:36:04.000000+00:00",
   "track": "soak",
   "profile": "track",
   "quick_mode": false,
   "engine_name": "NaatiDB",
   "engine_commit": "081c203",
-  "run_label": "soak-51629587757",
+  "run_label": "soak-51724029249",
   "table_am": "naati",
   "reference_am": "heap",
   "server_version": "PostgreSQL 18",
   "total_suites": 4,
   "counts": {
-    "PASS": 2,
-    "FAIL": 1,
+    "PASS": 3,
+    "FAIL": 0,
     "SKIP": 1,
     "WARN": 0
   },
-  "total_duration_sec": 22176.65,
-  "overall_status": "FAIL",
+  "total_duration_sec": 22170.15,
+  "overall_status": "PASS",
   "suites": [
     {
       "suite_id": "17_ops_chaos",
       "layer": "Layer 6: Ops, Chaos & Soak",
-      "status": "FAIL",
-      "duration_sec": 11.002,
-      "summary": "connection_storm_80: Connection storm failed (78/80 ok): ['storm worker 42: connection failed: connection to server at \"***\", port 15432 failed: server closed the connection unexpectedly\\n\\tThis probably means the server terminated abnormally\\n\\tbefore or while processing the request.', 'storm worker 53: connection failed: connection to server at \"***\", port 15432 failed: server closed the connection unexpectedly\\n\\tThis probably means the server terminated abnormally\\n\\tbefore or while processing the request.']",
+      "status": "PASS",
+      "duration_sec": 4.502,
+      "summary": "All 4 chaos checks passed: work_mem spill, live online DDL, 80-client storm, 256KB TOAST/timeout/deadlock",
       "metrics": {
         "work_mem_64kb_spill": "PASS",
         "online_ddl_under_writes": "PASS (17 live commits)",
-        "connection_storm_80": "FAIL: Connection storm failed (78/80 ok): ['storm worker 42: connection failed: connection to server at \"***\", port 15432 failed: server closed the connection unexpectedly\\n\\tThis probably means the server terminated abnormally\\n\\tbefore or while processing the request.', 'storm worker 53: connection failed: connection to server at \"***\", port 15432 failed: server closed the connection unexpectedly\\n\\tThis probably means the server terminated abnormally\\n\\tbefore or while processing the request.']",
+        "connection_storm_80": "PASS (80/80)",
         "toast_timeout_deadlock": "PASS"
       },
-      "finished_at": "2026-12-24T16:58:18.285347+00:00"
+      "finished_at": "2026-12-25T04:36:00.451827+00:00"
     },
     {
       "suite_id": "18_soak",

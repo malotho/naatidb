@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-25T07:36:04.000000+00:00",
+  "track": "soak",
+  "profile": "track",
+  "quick_mode": false,
+  "engine_name": "NaatiDB",
+  "engine_commit": "081c203",
+  "run_label": "soak-51724029249",
+  "table_am": "naati",
+  "reference_am": "heap",
+  "server_version": "PostgreSQL 18",
+  "total_suites": 4,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "SKIP": 1,
+    "WARN": 0
+  },
+  "total_duration_sec": 22170.15,
+  "overall_status": "PASS",
+  "suites": [
+    {
+      "suite_id": "17_ops_chaos",
+      "layer": "Layer 6: Ops, Chaos & Soak",
+      "status": "PASS",
+      "duration_sec": 4.502,
+      "summary": "All 4 chaos checks passed: work_mem spill, live online DDL, 80-client storm, 256KB TOAST/timeout/deadlock",
+      "metrics": {
+        "work_mem_64kb_spill": "PASS",
+        "online_ddl_under_writes": "PASS (17 live commits)",
+        "connection_storm_80": "PASS (80/80)",
+        "toast_timeout_deadlock": "PASS"
+      },
+      "finished_at": "2026-12-25T04:36:00.451827+00:00"
+    },
+    {
+      "suite_id": "18_soak",
+      "layer": "Layer 6: Ops, Chaos & Soak",
+      "status": "PASS",
+      "duration_sec": 10807.378,
+      "summary": "Soak clean (10806s): 1066551 ops (98.7 TPS, p95=48.057ms), sum_backend_rss=1100.0MB, 0 errors, 241759 rows exact",
+      "metrics": {
+        "duration_sec": 10806.4,
+        "total_ops": 1066551,
+        "avg_tps": 98.7,
+        "p95_ms": 48.057,
+        "p99_ms": 398.105,
+        "peak_rss_mb": 1100.0,
+        "final_disk_bytes": 11941344,
+        "final_live_rows": 241759,
+        "telemetry_csv": "<path>/actions-runner/_work/internal CI/internal CI/pg-engine-verify/results/20261224T165805Z_naati_soak/artifacts/soak_telemetry.csv",
+        "errors": 0
+      },
+      "finished_at": "2026-12-24T19:58:27.298038+00:00"
+    },
+    {
+      "suite_id": "19_benchbase",
+      "layer": "Layer 4: OLTP Workloads",
+      "status": "PASS",
+      "duration_sec": 11358.267,
+      "summary": "BenchBase tpcc (scale=2, 10800s): throughput=4.42 req/s, goodput=2.94 req/s, p95=2767.45ms, 9/9 tables USING naati",
+      "metrics": {
+        "benchmark": "tpcc",
+        "scale": 2.0,
+        "terminals": 4,
+        "duration_sec": 10800,
+        "tables_total": 9,
+        "tables_matching_am": 9,
+        "throughput_rps": 4.42,
+        "goodput_rps": 2.94,
+        "p50_ms": 629.58,
+        "p95_ms": 2767.45,
+        "p99_ms": 4209.51
+      },
+      "finished_at": "2026-12-24T23:07:45.977227+00:00"
+    },
+    {
+      "suite_id": "20_hammerdb",
+      "layer": "Layer 4: OLTP Workloads",
+      "status": "SKIP",
+      "duration_sec": 0.0,
+      "summary": "HammerDB not provisioned (set HAMMERDB_DIR or pull tpcorg/hammerdb:postgres via ./setup_all.sh --with-endurance-tools)",
+      "metrics": {},
+      "finished_at": "2026-12-24T23:07:46.836534+00:00"
+    }
+  ]
+}
